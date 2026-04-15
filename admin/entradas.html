@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrar Entrada | El Reino Admin</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    .entry-table input { width:100%; padding:7px 10px; border:2px solid var(--border); border-radius:var(--radius-sm);
+      font-family:'Poppins',sans-serif; font-size:0.82rem; outline:none; transition:var(--transition); }
+    .entry-table input:focus { border-color:var(--primary); }
+    .entry-table select { width:100%; padding:7px 10px; border:2px solid var(--border); border-radius:var(--radius-sm);
+      font-family:'Poppins',sans-serif; font-size:0.82rem; outline:none; cursor:pointer; }
+    .entry-table td { padding:10px 12px; vertical-align:middle; }
+    .remove-row { background:none;border:none;cursor:pointer;font-size:1rem;color:var(--error);padding:4px 8px;
+      border-radius:var(--radius-sm);transition:var(--transition); }
+    .remove-row:hover { background:var(--error-bg); }
+    .summary-box { background:var(--bg-light); border-radius:var(--radius-md); padding:20px; }
+    .summary-row { display:flex; justify-content:space-between; align-items:center; padding:8px 0;
+      border-bottom:1px solid var(--border); font-size:0.875rem; }
+    .summary-row:last-child { border-bottom:none; }
+  </style>
+</head>
+<body>
+<input type="checkbox" id="sidebar-toggle" hidden />
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon"><i class="fa-solid fa-shoe-prints" style="color:#fff;font-size:1rem;"></i></div>
+      <div class="sidebar-logo-text"><div class="brand">El Reino</div><div class="tagline">Panel de Administración</div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-gauge nav-icon"></i> Dashboard</a>
+      <div class="nav-section-label">Inventario</div>
+      <a href="productos.html" class="nav-item"><i class="fa-solid fa-shoe-prints nav-icon"></i> Productos</a>
+      <a href="stock.html" class="nav-item"><i class="fa-solid fa-boxes-stacked nav-icon"></i> Actualizar Stock</a>
+      <a href="entradas.html" class="nav-item active"><i class="fa-solid fa-right-to-bracket nav-icon"></i> Entradas</a>
+      <a href="salidas.html" class="nav-item"><i class="fa-solid fa-right-from-bracket nav-icon"></i> Salidas</a>
+      <div class="nav-section-label">Reportes</div>
+      <a href="alertas.html" class="nav-item"><i class="fa-solid fa-bell nav-icon"></i> Alertas de Stock<span class="nav-badge">4</span></a>
+      <a href="historial.html" class="nav-item"><i class="fa-solid fa-clock-rotate-left nav-icon"></i> Historial</a>
+      <div class="nav-section-label">Herramientas</div>
+      <a href="escaneo.html" class="nav-item"><i class="fa-solid fa-camera nav-icon"></i> Escaneo</a>
+      <a href="codigos.html" class="nav-item"><i class="fa-solid fa-barcode nav-icon"></i> Códigos de Barras</a>
+      <div class="nav-divider"></div>
+      <a href="../login.html" class="nav-item danger"><i class="fa-solid fa-power-off nav-icon"></i> Cerrar Sesión</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">AR</div>
+        <div class="sidebar-user-info"><div class="user-name">Admin Reino</div><div class="user-role">Administrador</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <label for="sidebar-toggle" class="hamburger-label"><i class="fa-solid fa-bars"></i></label>
+        <div>
+          <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><span class="sep">/</span><span>Registrar Entrada</span></div>
+          <div class="top-bar-title"><h2>Registrar Entrada de Mercadería</h2></div>
+        </div>
+      </div>
+      <div class="top-bar-actions"><button class="notification-btn"><i class="fa-solid fa-bell"></i><span class="notification-dot"></span></button></div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h2>HU_In3 — Registrar Entrada</h2>
+          <p>Registre la entrada de mercadería al inventario indicando proveedor y detalle de productos.</p>
+        </div>
+      </div>
+
+      <!-- Mensajes -->
+      <div class="alert alert-error">
+        <span class="alert-icon"><i class="fa-solid fa-circle-xmark"></i></span>
+        <div class="alert-text">
+          <strong>Producto no encontrado</strong>
+          <p>El producto "Nike Vapor Max Plus" no existe en el sistema. Regístrelo primero en la sección de Productos.</p>
+        </div>
+      </div>
+      <div class="alert alert-error">
+        <span class="alert-icon"><i class="fa-solid fa-circle-xmark"></i></span>
+        <div class="alert-text">
+          <strong>Cantidad inválida</strong>
+          <p>La cantidad ingresada en la fila 2 no es válida. Debe ser un número entero mayor a 0.</p>
+        </div>
+      </div>
+      <div class="alert alert-success">
+        <span class="alert-icon"><i class="fa-solid fa-circle-check"></i></span>
+        <div class="alert-text">
+          <strong>Entrada registrada correctamente</strong>
+          <p>Se registró la entrada #ENT-00089 con 3 productos y 24 unidades totales del proveedor "Distribuidora Central S.A."</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 300px;gap:20px;" class="entry-grid">
+        <div>
+          <!-- Datos del proveedor -->
+          <div class="card mb-24">
+            <div class="card-header"><h3><i class="fa-solid fa-industry"></i> Datos del Proveedor</h3></div>
+            <div class="card-body">
+              <div class="form-row cols-3">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label>Proveedor <span class="required">*</span></label>
+                  <select class="form-control">
+                    <option>— Seleccionar —</option>
+                    <option selected>Distribuidora Central S.A.</option>
+                    <option>Nike Costa Rica Corp.</option>
+                    <option>Adidas Distribuciones CR</option>
+                    <option>Calzado Import & Export</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label>Número de Factura</label>
+                  <input type="text" class="form-control" placeholder="Ej: FAC-2024-0451" value="FAC-2024-0451" />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label>Fecha de Entrada</label>
+                  <input type="date" class="form-control" value="2024-04-14" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:14px;margin-bottom:0;">
+                <label>Notas / Observaciones</label>
+                <textarea class="form-control" rows="2" placeholder="Condiciones del pedido, incidencias..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabla de productos -->
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-list"></i> Detalle de Productos</h3>
+              <span class="badge badge-primary">3 filas</span>
+            </div>
+            <div class="table-wrapper" style="box-shadow:none;">
+              <table class="entry-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Producto</th>
+                    <th>Talla</th>
+                    <th style="text-align:center;">Cantidad</th>
+                    <th>Costo Unit. (₡)</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:700;color:var(--text-secondary);">1</td>
+                    <td><select><option selected>Nike Air Max 270 React — Negro</option><option>Adidas UltraBoost 22 — Gris</option><option>Puma Suede Classic — Azul</option></select></td>
+                    <td><select><option>35</option><option>36</option><option>37</option><option selected>38</option><option>39</option><option>40</option><option>41</option><option>42</option></select></td>
+                    <td style="text-align:center;"><input type="number" value="10" min="1" style="width:80px;" /></td>
+                    <td><input type="number" value="32000" /></td>
+                    <td><button class="remove-row"><i class="fa-solid fa-trash"></i></button></td>
+                  </tr>
+                  <tr class="table-row-danger">
+                    <td style="font-weight:700;color:var(--text-secondary);">2</td>
+                    <td><select><option>Nike Air Max 270 React — Negro</option><option selected>Adidas UltraBoost 22 — Gris</option><option>Puma Suede Classic — Azul</option></select></td>
+                    <td><select><option>37</option><option>38</option><option selected>39</option><option>40</option><option>41</option></select></td>
+                    <td style="text-align:center;"><input type="number" value="-3" min="1" style="width:80px;border-color:var(--error);" /></td>
+                    <td><input type="number" value="45000" /></td>
+                    <td><button class="remove-row"><i class="fa-solid fa-trash"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:700;color:var(--text-secondary);">3</td>
+                    <td><select><option>Nike Air Max 270 React — Negro</option><option>Adidas UltraBoost 22 — Gris</option><option selected>Puma Suede Classic — Azul</option></select></td>
+                    <td><select><option>38</option><option>39</option><option>40</option><option selected>41</option><option>42</option></select></td>
+                    <td style="text-align:center;"><input type="number" value="6" min="1" style="width:80px;" /></td>
+                    <td><input type="number" value="28000" /></td>
+                    <td><button class="remove-row"><i class="fa-solid fa-trash"></i></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-outline btn-sm"><i class="fa-solid fa-plus"></i> Agregar fila</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen lateral -->
+        <div>
+          <div class="card">
+            <div class="card-header"><h3><i class="fa-solid fa-chart-bar"></i> Resumen de Entrada</h3></div>
+            <div class="card-body">
+              <div class="summary-box">
+                <div class="summary-row">
+                  <span>Proveedor</span>
+                  <strong style="font-size:0.8rem;text-align:right;max-width:150px;">Distribuidora Central S.A.</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Factura</span>
+                  <strong>FAC-2024-0451</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Fecha</span>
+                  <strong>14/04/2024</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Líneas de producto</span>
+                  <strong>3</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Total unidades</span>
+                  <strong style="color:var(--success);">24 uds.</strong>
+                </div>
+                <div class="summary-row" style="border-bottom:2px solid var(--border);">
+                  <span>Costo total estimado</span>
+                  <strong style="color:var(--primary);">₡853,000</strong>
+                </div>
+              </div>
+
+              <div class="alert alert-warning" style="margin-top:16px;">
+                <span class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                <div class="alert-text"><p>Corrija el error en la fila 2 antes de confirmar.</p></div>
+              </div>
+
+              <button class="btn btn-accent w-100" style="justify-content:center;margin-top:4px;">
+                <i class="fa-solid fa-circle-check"></i> Confirmar Entrada
+              </button>
+              <button class="btn btn-ghost w-100" style="justify-content:center;margin-top:8px;">
+                <i class="fa-solid fa-xmark"></i> Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<style>@media(max-width:900px){.entry-grid{grid-template-columns:1fr !important;}}</style>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historial de Movimientos | El Reino Admin</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+<input type="checkbox" id="sidebar-toggle" hidden />
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon"><i class="fa-solid fa-shoe-prints" style="color:#fff;font-size:1rem;"></i></div>
+      <div class="sidebar-logo-text"><div class="brand">El Reino</div><div class="tagline">Panel de Administración</div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-gauge nav-icon"></i> Dashboard</a>
+      <div class="nav-section-label">Inventario</div>
+      <a href="productos.html" class="nav-item"><i class="fa-solid fa-shoe-prints nav-icon"></i> Productos</a>
+      <a href="stock.html" class="nav-item"><i class="fa-solid fa-boxes-stacked nav-icon"></i> Actualizar Stock</a>
+      <a href="entradas.html" class="nav-item"><i class="fa-solid fa-right-to-bracket nav-icon"></i> Entradas</a>
+      <a href="salidas.html" class="nav-item"><i class="fa-solid fa-right-from-bracket nav-icon"></i> Salidas</a>
+      <div class="nav-section-label">Reportes</div>
+      <a href="alertas.html" class="nav-item"><i class="fa-solid fa-bell nav-icon"></i> Alertas de Stock<span class="nav-badge">4</span></a>
+      <a href="historial.html" class="nav-item active"><i class="fa-solid fa-clock-rotate-left nav-icon"></i> Historial</a>
+      <div class="nav-section-label">Herramientas</div>
+      <a href="escaneo.html" class="nav-item"><i class="fa-solid fa-camera nav-icon"></i> Escaneo</a>
+      <a href="codigos.html" class="nav-item"><i class="fa-solid fa-barcode nav-icon"></i> Códigos de Barras</a>
+      <div class="nav-divider"></div>
+      <a href="../login.html" class="nav-item danger"><i class="fa-solid fa-power-off nav-icon"></i> Cerrar Sesión</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">AR</div>
+        <div class="sidebar-user-info"><div class="user-name">Admin Reino</div><div class="user-role">Administrador</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <label for="sidebar-toggle" class="hamburger-label"><i class="fa-solid fa-bars"></i></label>
+        <div>
+          <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><span class="sep">/</span><span>Historial</span></div>
+          <div class="top-bar-title"><h2>Historial de Movimientos</h2></div>
+        </div>
+      </div>
+      <div class="top-bar-actions"><button class="notification-btn"><i class="fa-solid fa-bell"></i><span class="notification-dot"></span></button></div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h2>HU_In6 — Historial de Movimientos</h2>
+          <p>Consulte y filtre el registro completo de entradas, salidas y ajustes del inventario.</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-outline btn-sm"><i class="fa-solid fa-file-export"></i> Exportar CSV</button>
+          <button class="btn btn-outline btn-sm"><i class="fa-solid fa-print"></i> Imprimir</button>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label>Producto</label>
+          <select class="form-control" style="min-width:0;">
+            <option value="">Todos los productos</option>
+            <option>Nike Air Max 270 React</option>
+            <option>Adidas UltraBoost 22</option>
+            <option>Puma Suede Classic</option>
+            <option>Skechers Go Walk 6</option>
+            <option>Clarks Desert Boot</option>
+          </select>
+        </div>
+        <div class="filter-group" style="min-width:120px;">
+          <label>Tipo</label>
+          <select class="form-control" style="min-width:0;">
+            <option value="">Todos</option>
+            <option>Entrada</option>
+            <option>Salida</option>
+            <option>Ajuste</option>
+          </select>
+        </div>
+        <div class="filter-group" style="min-width:130px;">
+          <label>Desde</label>
+          <input type="date" class="form-control" value="2024-04-01" />
+        </div>
+        <div class="filter-group" style="min-width:130px;">
+          <label>Hasta</label>
+          <input type="date" class="form-control" value="2024-04-14" />
+        </div>
+        <div class="filter-group" style="min-width:120px;">
+          <label>Usuario</label>
+          <select class="form-control" style="min-width:0;">
+            <option value="">Todos</option>
+            <option>admin</option>
+            <option>cajero1</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-primary"><i class="fa-solid fa-filter"></i> Filtrar</button>
+          <button class="btn btn-ghost">✕</button>
+        </div>
+      </div>
+
+      <!-- Mensaje sin resultados (visible para el profesor) -->
+      <div class="alert alert-info" style="margin-bottom:12px;">
+        <span class="alert-icon"><i class="fa-solid fa-circle-info"></i></span>
+        <div class="alert-text">
+          <strong>No existen movimientos registrados</strong>
+          <p>No se encontraron movimientos que coincidan con los filtros aplicados. Intente con diferentes criterios de búsqueda.</p>
+        </div>
+      </div>
+
+      <!-- Tabla de historial -->
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Fecha / Hora</th>
+              <th>Producto</th>
+              <th style="text-align:center;">Talla</th>
+              <th style="text-align:center;">Cantidad</th>
+              <th>Tipo</th>
+              <th>Motivo</th>
+              <th>Usuario</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-size:0.72rem;color:var(--text-secondary);font-family:monospace;">SAL-00211</td>
+              <td>
+                <div style="font-weight:600;">14/04/2024</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">09:15 a.m.</div>
+              </td>
+              <td>
+                <div style="font-weight:600;">Nike Air Max 270 React</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00045</div>
+              </td>
+              <td style="text-align:center;"><span class="badge badge-size">39</span></td>
+              <td style="text-align:center;"><strong>1</strong></td>
+              <td><span class="badge badge-error"><i class="fa-solid fa-arrow-up-from-bracket"></i> Salida</span></td>
+              <td><span class="badge badge-success" style="font-size:0.7rem;">Venta</span></td>
+              <td>cajero1</td>
+              <td><button class="btn btn-ghost btn-sm"><i class="fa-solid fa-eye"></i> Ver</button></td>
+            </tr>
+            <tr>
+              <td style="font-size:0.72rem;color:var(--text-secondary);font-family:monospace;">ENT-00089</td>
+              <td>
+                <div style="font-weight:600;">14/04/2024</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">08:42 a.m.</div>
+              </td>
+              <td>
+                <div style="font-weight:600;">Puma Suede Classic XXI</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00078</div>
+              </td>
+              <td style="text-align:center;"><span class="badge badge-size">42</span></td>
+              <td style="text-align:center;"><strong>5</strong></td>
+              <td><span class="badge badge-success"><i class="fa-solid fa-arrow-down-to-bracket"></i> Entrada</span></td>
+              <td><span class="badge badge-info" style="font-size:0.7rem;">Compra proveedor</span></td>
+              <td>admin</td>
+              <td><button class="btn btn-ghost btn-sm"><i class="fa-solid fa-eye"></i> Ver</button></td>
+            </tr>
+            <tr>
+              <td style="font-size:0.72rem;color:var(--text-secondary);font-family:monospace;">SAL-00210</td>
+              <td>
+                <div style="font-weight:600;">13/04/2024</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">05:30 p.m.</div>
+              </td>
+              <td>
+                <div style="font-weight:600;">Skechers Go Walk 6</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00091</div>
+              </td>
+              <td style="text-align:center;"><span class="badge badge-size">37</span></td>
+              <td style="text-align:center;"><strong>2</strong></td>
+              <td><span class="badge badge-error"><i class="fa-solid fa-arrow-up-from-bracket"></i> Salida</span></td>
+              <td><span class="badge badge-success" style="font-size:0.7rem;">Venta</span></td>
+              <td>cajero1</td>
+              <td><button class="btn btn-ghost btn-sm"><i class="fa-solid fa-eye"></i> Ver</button></td>
+            </tr>
+            <tr>
+              <td style="font-size:0.72rem;color:var(--text-secondary);font-family:monospace;">AJU-00023</td>
+              <td>
+                <div style="font-weight:600;">13/04/2024</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">03:10 p.m.</div>
+              </td>
+              <td>
+                <div style="font-weight:600;">Clarks Desert Boot Classic</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00033</div>
+              </td>
+              <td style="text-align:center;"><span class="badge badge-size">38</span></td>
+              <td style="text-align:center;"><strong>1</strong></td>
+              <td><span class="badge badge-warning" style="color:#7a4f00;"><i class="fa-solid fa-scale-balanced"></i> Ajuste</span></td>
+              <td><span class="badge badge-warning" style="font-size:0.7rem;color:#7a4f00;">Daño producto</span></td>
+              <td>admin</td>
+              <td><button class="btn btn-ghost btn-sm"><i class="fa-solid fa-eye"></i> Ver</button></td>
+            </tr>
+            <tr>
+              <td style="font-size:0.72rem;color:var(--text-secondary);font-family:monospace;">ENT-00088</td>
+              <td>
+                <div style="font-weight:600;">12/04/2024</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">11:05 a.m.</div>
+              </td>
+              <td>
+                <div style="font-weight:600;">Adidas UltraBoost 22</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00067</div>
+              </td>
+              <td style="text-align:center;"><span class="badge badge-size">40</span></td>
+              <td style="text-align:center;"><strong>8</strong></td>
+              <td><span class="badge badge-success"><i class="fa-solid fa-arrow-down-to-bracket"></i> Entrada</span></td>
+              <td><span class="badge badge-info" style="font-size:0.7rem;">Compra proveedor</span></td>
+              <td>admin</td>
+              <td><button class="btn btn-ghost btn-sm"><i class="fa-solid fa-eye"></i> Ver</button></td>
+            </tr>
+            <tr>
+              <td style="font-size:0.72rem;color:var(--text-secondary);font-family:monospace;">SAL-00209</td>
+              <td>
+                <div style="font-weight:600;">12/04/2024</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">10:22 a.m.</div>
+              </td>
+              <td>
+                <div style="font-weight:600;">Nike Revolution 6</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00055</div>
+              </td>
+              <td style="text-align:center;"><span class="badge badge-size">41</span></td>
+              <td style="text-align:center;"><strong>1</strong></td>
+              <td><span class="badge badge-error"><i class="fa-solid fa-arrow-up-from-bracket"></i> Salida</span></td>
+              <td><span class="badge badge-success" style="font-size:0.7rem;">Venta</span></td>
+              <td>cajero1</td>
+              <td><button class="btn btn-ghost btn-sm"><i class="fa-solid fa-eye"></i> Ver</button></td>
+            </tr>
+            <tr>
+              <td style="font-size:0.72rem;color:var(--text-secondary);font-family:monospace;">ENT-00087</td>
+              <td>
+                <div style="font-weight:600;">11/04/2024</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">02:45 p.m.</div>
+              </td>
+              <td>
+                <div style="font-weight:600;">New Balance Fresh Foam 880</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00112</div>
+              </td>
+              <td style="text-align:center;"><span class="badge badge-size">41</span></td>
+              <td style="text-align:center;"><strong>3</strong></td>
+              <td><span class="badge badge-success"><i class="fa-solid fa-arrow-down-to-bracket"></i> Entrada</span></td>
+              <td><span class="badge badge-info" style="font-size:0.7rem;">Compra proveedor</span></td>
+              <td>admin</td>
+              <td><button class="btn btn-ghost btn-sm"><i class="fa-solid fa-eye"></i> Ver</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Paginación + Totales -->
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px;">
+        <p style="font-size:0.8rem;color:var(--text-secondary);">Mostrando <strong>7</strong> de <strong>211</strong> movimientos · Página 1 de 31</p>
+        <div class="pagination" style="padding:0;">
+          <button class="page-btn" disabled>‹</button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn dots">…</button>
+          <button class="page-btn">31</button>
+          <button class="page-btn">›</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

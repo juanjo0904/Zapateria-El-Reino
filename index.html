@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Reino | Catálogo de Calzado</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* ── Catalog-specific ── */
+    .filter-section {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      position: sticky;
+      top: 70px;
+      z-index: 90;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .filter-label { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+    .filter-select {
+      padding: 8px 32px 8px 12px;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      background: #fafbff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23546e7a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center;
+      transition: var(--transition);
+    }
+    .filter-select:focus { border-color: var(--primary); }
+    .filter-divider { width: 1px; height: 24px; background: var(--border); }
+    .filter-clear { font-size: 0.78rem; color: var(--accent); font-weight: 600; cursor: pointer; text-decoration: underline; margin-left: auto; }
+
+    .catalog-main { max-width: 1280px; margin: 0 auto; padding: 28px 5%; }
+    .catalog-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    .catalog-header h2 { font-size: 1.3rem; }
+    .catalog-header p  { font-size: 0.82rem; color: var(--text-secondary); }
+    .sort-select { padding: 8px 32px 8px 12px; border: 2px solid var(--border); border-radius: var(--radius-sm);
+      font-family: 'Poppins', sans-serif; font-size: 0.82rem; cursor: pointer; outline: none; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23546e7a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center; background-color: #fafbff; }
+
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #283593 40%, var(--accent-dark) 100%);
+      padding: 56px 5%;
+      text-align: center;
+      color: #fff;
+    }
+    .hero-banner h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
+    .hero-banner p  { font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 24px; }
+    .hero-banner .hero-search {
+      display: flex;
+      max-width: 520px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .hero-banner .hero-search input {
+      flex: 1; padding: 14px 20px;
+      border: none; outline: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem; color: var(--text-primary);
+    }
+    .hero-banner .hero-search button {
+      padding: 14px 28px;
+      background: var(--accent); color: #fff;
+      border: none; font-family: 'Poppins', sans-serif;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .hero-stats { display: flex; gap: 32px; justify-content: center; margin-top: 28px; }
+    .hero-stat .hs-value { font-size: 1.6rem; font-weight: 800; }
+    .hero-stat .hs-label { font-size: 0.72rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.5px; }
+    .hero-divider { width: 1px; background: rgba(255,255,255,0.25); }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="pub-header">
+    <a href="index.html" class="pub-logo">
+      <div class="logo-icon"><i class="fa-solid fa-shoe-prints" style="color:#fff;font-size:1.2rem;"></i></div>
+      <div class="logo-text">
+        <div class="brand">El Reino</div>
+        <div class="tagline">Calzado de calidad</div>
+      </div>
+    </a>
+
+    <div class="pub-search">
+      <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+      <input type="search" placeholder="Buscar zapatos, marcas, tallas…" />
+    </div>
+
+    <nav style="display:flex; align-items:center; gap:12px;">
+      <a href="login.html" class="btn btn-accent btn-sm"><i class="fa-solid fa-gear"></i> Administrar</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero-banner">
+    <h1>La mejor selección en calzado</h1>
+    <p>Encuentra tu par ideal — zapatos deportivos, formales y casuales para toda la familia</p>
+    <div class="hero-search">
+      <input type="text" placeholder="¿Qué modelo buscas hoy?" />
+      <button>Buscar</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hs-value">+200</div>
+        <div class="hs-label">Productos</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="hs-value">8</div>
+        <div class="hs-label">Marcas</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="hs-value">Talla 35–46</div>
+        <div class="hs-label">Disponible</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FILTROS ===== -->
+  <div class="filter-section">
+    <span class="filter-label">Filtrar:</span>
+    <select class="filter-select">
+      <option value="">Categoría</option>
+      <option>Deportivo</option>
+      <option>Formal</option>
+      <option>Casual</option>
+      <option>Sandalia</option>
+      <option>Bota</option>
+    </select>
+    <select class="filter-select">
+      <option value="">Talla</option>
+      <option>35</option><option>36</option><option>37</option><option>38</option>
+      <option>39</option><option>40</option><option>41</option><option>42</option>
+      <option>43</option><option>44</option>
+    </select>
+    <select class="filter-select">
+      <option value="">Marca</option>
+      <option>Nike</option>
+      <option>Adidas</option>
+      <option>Puma</option>
+      <option>New Balance</option>
+      <option>Skechers</option>
+      <option>Clarks</option>
+    </select>
+    <select class="filter-select">
+      <option value="">Precio</option>
+      <option>Menos de ₡20,000</option>
+      <option>₡20,000 – ₡40,000</option>
+      <option>₡40,000 – ₡60,000</option>
+      <option>Más de ₡60,000</option>
+    </select>
+    <div class="filter-divider"></div>
+    <span class="filter-clear"><i class="fa-solid fa-xmark"></i> Limpiar filtros</span>
+  </div>
+
+  <!-- ===== CATÁLOGO ===== -->
+  <main class="catalog-main">
+    <div class="catalog-header">
+      <div>
+        <h2>Catálogo de Productos</h2>
+        <p>Mostrando 12 de 48 productos</p>
+      </div>
+      <select class="sort-select">
+        <option>Ordenar: Relevancia</option>
+        <option>Precio: menor a mayor</option>
+        <option>Precio: mayor a menor</option>
+        <option>Más nuevos</option>
+        <option>Más vendidos</option>
+      </select>
+    </div>
+
+    <div class="products-grid">
+      <!-- Producto 1 -->
+      <div class="product-card">
+        <div class="product-img">
+          <i class="fa-solid fa-shoe-prints" style="font-size:4.5rem;color:#7986cb;"></i>
+          <span class="stock-badge badge badge-success">Disponible</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">Nike</div>
+          <div class="product-name">Air Max 270 React</div>
+          <div class="product-price">₡58,500</div>
+          <div class="product-sizes">
+            <span class="badge badge-size">37</span>
+            <span class="badge badge-size">38</span>
+            <span class="badge badge-size">39</span>
+            <span class="badge badge-size">40</span>
+            <span class="badge badge-size">41</span>
+          </div>
+        </div>
+        <div class="product-footer">
+          <a href="producto-detalle.html" class="btn btn-primary btn-sm w-100" style="justify-content:center;">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 2 -->
+      <div class="product-card">
+        <div class="product-img">
+          <i class="fa-solid fa-shoe-prints" style="font-size:4.5rem;color:#ab47bc;transform:scaleX(-1);display:inline-block;"></i>
+          <span class="stock-badge badge badge-success">Disponible</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">Clarks</div>
+          <div class="product-name">Desert Boot Classic</div>
+          <div class="product-price">₡42,000</div>
+          <div class="product-sizes">
+            <span class="badge badge-size">35</span>
+            <span class="badge badge-size">36</span>
+            <span class="badge badge-size">37</span>
+            <span class="badge badge-size">38</span>
+          </div>
+        </div>
+        <div class="product-footer">
+          <a href="producto-detalle.html" class="btn btn-primary btn-sm w-100" style="justify-content:center;">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="product-card">
+        <div class="product-img">
+          <i class="fa-solid fa-shoe-prints" style="font-size:4.5rem;color:#5d4037;"></i>
+          <span class="stock-badge badge badge-warning">Pocas unidades</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">Adidas</div>
+          <div class="product-name">Ultraboost 22 Running</div>
+          <div class="product-price">₡72,000</div>
+          <div class="product-sizes">
+            <span class="badge badge-size">39</span>
+            <span class="badge badge-size">40</span>
+            <span class="badge badge-size">42</span>
+          </div>
+        </div>
+        <div class="product-footer">
+          <a href="producto-detalle.html" class="btn btn-primary btn-sm w-100" style="justify-content:center;">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 4 -->
+      <div class="product-card">
+        <div class="product-img">
+          <i class="fa-solid fa-shoe-prints" style="font-size:4.5rem;color:#e91e63;transform:scaleX(-1);display:inline-block;"></i>
+          <span class="stock-badge badge badge-success">Disponible</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">Skechers</div>
+          <div class="product-name">Go Walk 6 Flex</div>
+          <div class="product-price">₡35,900</div>
+          <div class="product-sizes">
+            <span class="badge badge-size">35</span>
+            <span class="badge badge-size">36</span>
+            <span class="badge badge-size">37</span>
+            <span class="badge badge-size">38</span>
+            <span class="badge badge-size">39</span>
+          </div>
+        </div>
+        <div class="product-footer">
+          <a href="producto-detalle.html" class="btn btn-primary btn-sm w-100" style="justify-content:center;">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 5 -->
+      <div class="product-card">
+        <div class="product-img">
+          <i class="fa-solid fa-shoe-prints" style="font-size:4.5rem;color:#455a64;"></i>
+          <span class="stock-badge badge badge-success">Disponible</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">Puma</div>
+          <div class="product-name">Suede Classic XXI</div>
+          <div class="product-price">₡44,500</div>
+          <div class="product-sizes">
+            <span class="badge badge-size">38</span>
+            <span class="badge badge-size">39</span>
+            <span class="badge badge-size">40</span>
+            <span class="badge badge-size">41</span>
+            <span class="badge badge-size">42</span>
+          </div>
+        </div>
+        <div class="product-footer">
+          <a href="producto-detalle.html" class="btn btn-primary btn-sm w-100" style="justify-content:center;">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 6 -->
+      <div class="product-card">
+        <div class="product-img">
+          <i class="fa-solid fa-shoe-prints" style="font-size:4.5rem;color:#7986cb;"></i>
+          <span class="stock-badge badge badge-error">Últimas unidades</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">New Balance</div>
+          <div class="product-name">Fresh Foam 880 v12</div>
+          <div class="product-price">₡65,000</div>
+          <div class="product-sizes">
+            <span class="badge badge-size">40</span>
+            <span class="badge badge-size">41</span>
+          </div>
+        </div>
+        <div class="product-footer">
+          <a href="producto-detalle.html" class="btn btn-primary btn-sm w-100" style="justify-content:center;">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 7 -->
+      <div class="product-card">
+        <div class="product-img">
+          <i class="fa-solid fa-shoe-prints" style="font-size:4.5rem;color:#8d6e63;transform:scaleX(-1);display:inline-block;"></i>
+          <span class="stock-badge badge badge-success">Disponible</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">Clarks</div>
+          <div class="product-name">Wallabee Crepe Sole</div>
+          <div class="product-price">₡51,000</div>
+          <div class="product-sizes">
+            <span class="badge badge-size">36</span>
+            <span class="badge badge-size">37</span>
+            <span class="badge badge-size">38</span>
+            <span class="badge badge-size">39</span>
+            <span class="badge badge-size">40</span>
+          </div>
+        </div>
+        <div class="product-footer">
+          <a href="producto-detalle.html" class="btn btn-primary btn-sm w-100" style="justify-content:center;">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 8 -->
+      <div class="product-card">
+        <div class="product-img">
+          <i class="fa-solid fa-shoe-prints" style="font-size:4.5rem;color:#26a69a;"></i>
+          <span class="stock-badge badge badge-success">Disponible</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">Adidas</div>
+          <div class="product-name">Adilette Comfort Slide</div>
+          <div class="product-price">₡18,500</div>
+          <div class="product-sizes">
+            <span class="badge badge-size">37</span>
+            <span class="badge badge-size">38</span>
+            <span class="badge badge-size">39</span>
+            <span class="badge badge-size">40</span>
+          </div>
+        </div>
+        <div class="product-footer">
+          <a href="producto-detalle.html" class="btn btn-primary btn-sm w-100" style="justify-content:center;">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 9 -->
+      <div class="product-card">
+        <div class="product-img">
+          <i class="fa-solid fa-shoe-prints" style="font-size:4.5rem;color:#455a64;"></i>
+          <span class="stock-badge badge badge-success">Disponible</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">Nike</div>
+          <div class="product-name">Revolution 6 Next Nature</div>
+          <div class="product-price">₡32,000</div>
+          <div class="product-sizes">
+            <span class="badge badge-size">38</span>
+            <span class="badge badge-size">39</span>
+            <span class="badge badge-size">40</span>
+            <span class="badge badge-size">41</span>
+          </div>
+        </div>
+        <div class="product-footer">
+          <a href="producto-detalle.html" class="btn btn-primary btn-sm w-100" style="justify-content:center;">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 10 -->
+      <div class="product-card">
+        <div class="product-img">
+          <i class="fa-solid fa-shoe-prints" style="font-size:4.5rem;color:#5d4037;"></i>
+          <span class="stock-badge badge badge-success">Disponible</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">Timberland</div>
+          <div class="product-name">Premium 6" Boot Wheat</div>
+          <div class="product-price">₡88,000</div>
+          <div class="product-sizes">
+            <span class="badge badge-size">40</span>
+            <span class="badge badge-size">41</span>
+            <span class="badge badge-size">42</span>
+            <span class="badge badge-size">43</span>
+          </div>
+        </div>
+        <div class="product-footer">
+          <a href="producto-detalle.html" class="btn btn-primary btn-sm w-100" style="justify-content:center;">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 11 -->
+      <div class="product-card">
+        <div class="product-img">
+          <i class="fa-solid fa-shoe-prints" style="font-size:4.5rem;color:#7986cb;"></i>
+          <span class="stock-badge badge badge-warning">Pocas unidades</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">Puma</div>
+          <div class="product-name">RS-X³ Puzzle</div>
+          <div class="product-price">₡55,500</div>
+          <div class="product-sizes">
+            <span class="badge badge-size">39</span>
+            <span class="badge badge-size">41</span>
+          </div>
+        </div>
+        <div class="product-footer">
+          <a href="producto-detalle.html" class="btn btn-primary btn-sm w-100" style="justify-content:center;">Ver detalles</a>
+        </div>
+      </div>
+
+      <!-- Producto 12 -->
+      <div class="product-card">
+        <div class="product-img">
+          <i class="fa-solid fa-shoe-prints" style="font-size:4.5rem;color:#e91e63;transform:scaleX(-1);display:inline-block;"></i>
+          <span class="stock-badge badge badge-success">Disponible</span>
+        </div>
+        <div class="product-body">
+          <div class="product-brand">Skechers</div>
+          <div class="product-name">D'Lites Chunky Sole</div>
+          <div class="product-price">₡38,000</div>
+          <div class="product-sizes">
+            <span class="badge badge-size">35</span>
+            <span class="badge badge-size">36</span>
+            <span class="badge badge-size">37</span>
+            <span class="badge badge-size">38</span>
+          </div>
+        </div>
+        <div class="product-footer">
+          <a href="producto-detalle.html" class="btn btn-primary btn-sm w-100" style="justify-content:center;">Ver detalles</a>
+        </div>
+      </div>
+    </div><!-- /grid -->
+
+    <!-- Paginación -->
+    <div class="pagination mt-24">
+      <button class="page-btn">‹</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn dots">…</button>
+      <button class="page-btn">8</button>
+      <button class="page-btn">›</button>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="pub-footer">
+    <div class="pub-footer-inner">
+      <div>
+        <h4><i class="fa-solid fa-shoe-prints" style="margin-right:8px;color:var(--accent);"></i>Zapatería El Reino</h4>
+        <p>Tu destino de confianza para calzado de calidad. Ofrecemos las mejores marcas a precios accesibles, con atención personalizada y servicio excepcional.</p>
+        <p style="margin-top:12px; display:flex; gap:12px;">
+          <span><i class="fa-brands fa-facebook" style="margin-right:4px;"></i>Facebook</span>
+          <span><i class="fa-brands fa-instagram" style="margin-right:4px;"></i>Instagram</span>
+          <span><i class="fa-brands fa-x-twitter" style="margin-right:4px;"></i>Twitter</span>
+        </p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><i class="fa-solid fa-house" style="margin-right:6px;opacity:0.6;"></i>Inicio</li>
+          <li><i class="fa-solid fa-shoe-prints" style="margin-right:6px;opacity:0.6;"></i>Catálogo</li>
+          <li><i class="fa-solid fa-tag" style="margin-right:6px;opacity:0.6;"></i>Ofertas</li>
+          <li><i class="fa-solid fa-phone" style="margin-right:6px;opacity:0.6;"></i>Contacto</li>
+          <li><i class="fa-solid fa-circle-info" style="margin-right:6px;opacity:0.6;"></i>Sobre nosotros</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p><i class="fa-solid fa-location-dot" style="margin-right:6px;color:var(--accent);"></i>San José, Costa Rica<br>
+           Centro Comercial El Reino, Local 14</p>
+        <p style="margin-top:8px;"><i class="fa-solid fa-phone" style="margin-right:6px;color:var(--accent);"></i> (506) 2222-3344</p>
+        <p><i class="fa-solid fa-envelope" style="margin-right:6px;color:var(--accent);"></i> info@elreino.cr</p>
+        <p style="margin-top:8px;"><i class="fa-solid fa-clock" style="margin-right:6px;color:var(--accent);"></i> Lun–Sáb: 9:00am – 7:00pm</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2024 Zapatería El Reino. Sistema de Gestión de Inventario — Todos los derechos reservados.
+    </div>
+  </footer>
+</body>
+</html>

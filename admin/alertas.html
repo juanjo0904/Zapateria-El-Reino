@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alertas de Stock | El Reino Admin</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    .alert-counter-card {
+      display:flex; align-items:center; justify-content:space-between;
+      background:linear-gradient(135deg,var(--error),#b71c1c);
+      border-radius:var(--radius-md); padding:20px 28px; color:#fff;
+      margin-bottom:24px; flex-wrap:wrap; gap:16px;
+    }
+    .alert-counter-card h2 { color:#fff; font-size:1.4rem; }
+    .alert-counter-card p  { color:rgba(255,255,255,0.8); font-size:0.875rem; margin-top:4px; }
+    .alert-count-big { font-size:3.5rem; font-weight:800; line-height:1; }
+    .alert-count-label { font-size:0.72rem; text-transform:uppercase; letter-spacing:0.5px; color:rgba(255,255,255,0.7); }
+
+    .progress-bar-wrap { width:100%; height:8px; background:rgba(255,255,255,0.2); border-radius:50px; overflow:hidden; }
+    .progress-bar-fill { height:100%; border-radius:50px; }
+    .progress-bar-fill.critical { background:var(--error); }
+    .progress-bar-fill.warning  { background:var(--warning); }
+    .progress-bar-fill.ok       { background:var(--success); }
+
+    .stock-bar-cell { min-width:120px; }
+    .reposicion-badge { display:inline-flex; align-items:center; gap:4px; padding:4px 10px;
+      background:var(--error-bg); color:var(--error); border-radius:50px;
+      font-size:0.7rem; font-weight:700; white-space:nowrap; }
+  </style>
+</head>
+<body>
+<input type="checkbox" id="sidebar-toggle" hidden />
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon"><i class="fa-solid fa-shoe-prints" style="color:#fff;font-size:1rem;"></i></div>
+      <div class="sidebar-logo-text"><div class="brand">El Reino</div><div class="tagline">Panel de Administración</div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-gauge nav-icon"></i> Dashboard</a>
+      <div class="nav-section-label">Inventario</div>
+      <a href="productos.html" class="nav-item"><i class="fa-solid fa-shoe-prints nav-icon"></i> Productos</a>
+      <a href="stock.html" class="nav-item"><i class="fa-solid fa-boxes-stacked nav-icon"></i> Actualizar Stock</a>
+      <a href="entradas.html" class="nav-item"><i class="fa-solid fa-right-to-bracket nav-icon"></i> Entradas</a>
+      <a href="salidas.html" class="nav-item"><i class="fa-solid fa-right-from-bracket nav-icon"></i> Salidas</a>
+      <div class="nav-section-label">Reportes</div>
+      <a href="alertas.html" class="nav-item active"><i class="fa-solid fa-bell nav-icon"></i> Alertas de Stock<span class="nav-badge">4</span></a>
+      <a href="historial.html" class="nav-item"><i class="fa-solid fa-clock-rotate-left nav-icon"></i> Historial</a>
+      <div class="nav-section-label">Herramientas</div>
+      <a href="escaneo.html" class="nav-item"><i class="fa-solid fa-camera nav-icon"></i> Escaneo</a>
+      <a href="codigos.html" class="nav-item"><i class="fa-solid fa-barcode nav-icon"></i> Códigos de Barras</a>
+      <div class="nav-divider"></div>
+      <a href="../login.html" class="nav-item danger"><i class="fa-solid fa-power-off nav-icon"></i> Cerrar Sesión</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">AR</div>
+        <div class="sidebar-user-info"><div class="user-name">Admin Reino</div><div class="user-role">Administrador</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <label for="sidebar-toggle" class="hamburger-label"><i class="fa-solid fa-bars"></i></label>
+        <div>
+          <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><span class="sep">/</span><span>Alertas de Stock</span></div>
+          <div class="top-bar-title"><h2>Alertas de Bajo Stock</h2></div>
+        </div>
+      </div>
+      <div class="top-bar-actions"><button class="notification-btn"><i class="fa-solid fa-bell"></i><span class="notification-dot"></span></button></div>
+    </header>
+
+    <main class="page-content">
+      <!-- Contador de alertas -->
+      <div class="alert-counter-card">
+        <div>
+          <h2>🔴 Productos con bajo stock</h2>
+          <p>Requieren reposición urgente. Última verificación: hace 15 minutos.</p>
+        </div>
+        <div style="text-align:center;">
+          <div class="alert-count-big">4</div>
+          <div class="alert-count-label">alertas activas</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-direction:column;min-width:180px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:4px;">
+            <span>Críticos (agotados)</span><strong>1</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:4px;">
+            <span>Críticos (&lt; mínimo)</span><strong>2</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;">
+            <span>Advertencia</span><strong>1</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats resumen -->
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:24px;">
+        <div class="stat-card red">
+          <div class="stat-icon red"><i class="fa-solid fa-circle-exclamation"></i></div>
+          <div class="stat-info">
+            <div class="stat-value color-error">1</div>
+            <div class="stat-label">Producto agotado</div>
+          </div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="stat-info">
+            <div class="stat-value color-error">2</div>
+            <div class="stat-label">Stock crítico</div>
+          </div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon orange"><i class="fa-solid fa-bell"></i></div>
+          <div class="stat-info">
+            <div class="stat-value" style="color:var(--warning);">1</div>
+            <div class="stat-label">Advertencia</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HU_In5 — Tabla de alertas -->
+      <div class="page-header" style="margin-bottom:12px;">
+        <div class="page-header-left">
+          <h2>HU_In5 — Detalle de Alertas</h2>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-outline btn-sm"><i class="fa-solid fa-file-export"></i> Exportar</button>
+          <a href="entradas.html" class="btn btn-accent btn-sm"><i class="fa-solid fa-file-import"></i> Registrar Entrada Masiva</a>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Marca</th>
+              <th style="text-align:center;">Talla</th>
+              <th style="text-align:center;">Stock Actual</th>
+              <th style="text-align:center;">Stock Mínimo</th>
+              <th>Nivel</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Agotado -->
+            <tr class="table-row-danger">
+              <td>
+                <div style="font-weight:700;">Fresh Foam 880 v12</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00112 · Deportivo</div>
+              </td>
+              <td><span class="badge badge-primary">New Balance</span></td>
+              <td style="text-align:center;"><span class="badge badge-size">41</span></td>
+              <td style="text-align:center;">
+                <span style="font-size:1.3rem;font-weight:800;color:var(--error);">0</span>
+              </td>
+              <td style="text-align:center;"><span style="font-weight:600;color:var(--text-secondary);">5</span></td>
+              <td class="stock-bar-cell">
+                <div class="progress-bar-wrap"><div class="progress-bar-fill critical" style="width:0%;"></div></div>
+                <div style="font-size:0.65rem;color:var(--error);margin-top:3px;">0% del mínimo</div>
+              </td>
+              <td>
+                <span class="reposicion-badge">🔴 Pendiente reposición</span>
+              </td>
+              <td>
+                <a href="entradas.html" class="btn btn-error btn-sm"><i class="fa-solid fa-file-import"></i> Registrar Entrada</a>
+              </td>
+            </tr>
+
+            <!-- Crítico 1 -->
+            <tr class="table-row-danger">
+              <td>
+                <div style="font-weight:700;">Air Max 270 React</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00045 · Deportivo</div>
+              </td>
+              <td><span class="badge badge-primary">Nike</span></td>
+              <td style="text-align:center;"><span class="badge badge-size">38</span></td>
+              <td style="text-align:center;">
+                <span style="font-size:1.3rem;font-weight:800;color:var(--error);">1</span>
+              </td>
+              <td style="text-align:center;"><span style="font-weight:600;color:var(--text-secondary);">5</span></td>
+              <td class="stock-bar-cell">
+                <div class="progress-bar-wrap"><div class="progress-bar-fill critical" style="width:20%;"></div></div>
+                <div style="font-size:0.65rem;color:var(--error);margin-top:3px;">20% del mínimo</div>
+              </td>
+              <td>
+                <span class="reposicion-badge">🔴 Pendiente reposición</span>
+              </td>
+              <td>
+                <a href="entradas.html" class="btn btn-error btn-sm"><i class="fa-solid fa-file-import"></i> Registrar Entrada</a>
+              </td>
+            </tr>
+
+            <!-- Crítico 2 -->
+            <tr class="table-row-danger">
+              <td>
+                <div style="font-weight:700;">UltraBoost 22 Running</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00067 · Deportivo</div>
+              </td>
+              <td><span class="badge badge-primary">Adidas</span></td>
+              <td style="text-align:center;"><span class="badge badge-size">40</span></td>
+              <td style="text-align:center;">
+                <span style="font-size:1.3rem;font-weight:800;color:var(--error);">2</span>
+              </td>
+              <td style="text-align:center;"><span style="font-weight:600;color:var(--text-secondary);">5</span></td>
+              <td class="stock-bar-cell">
+                <div class="progress-bar-wrap"><div class="progress-bar-fill critical" style="width:40%;"></div></div>
+                <div style="font-size:0.65rem;color:var(--error);margin-top:3px;">40% del mínimo</div>
+              </td>
+              <td>
+                <span class="reposicion-badge">🔴 Pendiente reposición</span>
+              </td>
+              <td>
+                <a href="entradas.html" class="btn btn-error btn-sm"><i class="fa-solid fa-file-import"></i> Registrar Entrada</a>
+              </td>
+            </tr>
+
+            <!-- Advertencia -->
+            <tr class="table-row-warning">
+              <td>
+                <div style="font-weight:700;">RS-X³ Puzzle</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00133 · Casual</div>
+              </td>
+              <td><span class="badge badge-primary">Puma</span></td>
+              <td style="text-align:center;"><span class="badge badge-size">39</span></td>
+              <td style="text-align:center;">
+                <span style="font-size:1.3rem;font-weight:800;color:var(--warning);">2</span>
+              </td>
+              <td style="text-align:center;"><span style="font-weight:600;color:var(--text-secondary);">3</span></td>
+              <td class="stock-bar-cell">
+                <div class="progress-bar-wrap"><div class="progress-bar-fill warning" style="width:67%;"></div></div>
+                <div style="font-size:0.65rem;color:var(--warning);margin-top:3px;">67% del mínimo</div>
+              </td>
+              <td>
+                <span style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;background:var(--warning-bg);color:#7a4f00;border-radius:50px;font-size:0.7rem;font-weight:700;">
+                  🟡 Stock bajo
+                </span>
+              </td>
+              <td>
+                <a href="entradas.html" class="btn btn-accent btn-sm"><i class="fa-solid fa-file-import"></i> Registrar Entrada</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

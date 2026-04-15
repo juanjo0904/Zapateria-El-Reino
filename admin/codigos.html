@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Códigos de Barras | El Reino Admin</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* ── Barcode rendering ── */
+    .barcode-preview-section {
+      background: #fff; border-radius: var(--radius-md); padding: 24px;
+      border: 2px dashed var(--border); text-align: center;
+    }
+    .barcode-label-lg {
+      display: inline-flex; flex-direction: column; align-items: center;
+      background: #fff; border: 2px solid #222; border-radius: 6px;
+      padding: 16px 24px 14px; gap: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    .barcode-label-lg .bc-brand-top {
+      font-size: 0.65rem; font-weight: 700; color: var(--primary);
+      text-transform: uppercase; letter-spacing: 2px;
+    }
+    .bc-bars-lg {
+      display: flex; align-items: flex-end; gap: 1.5px; height: 72px;
+    }
+    .bc-bars-lg .b { background: #111; }
+    .bc-bars-lg .b.h100 { height: 100%; }
+    .bc-bars-lg .b.h85  { height: 85%; }
+    .bc-bars-lg .b.h65  { height: 65%; }
+    .bc-bars-lg .b.h45  { height: 45%; }
+    .bc-bars-lg .b.w1   { width: 2px; }
+    .bc-bars-lg .b.w2   { width: 3px; }
+    .bc-bars-lg .b.w3   { width: 5px; }
+    .bc-bars-lg .sp     { width: 2px; }
+    .bc-bars-lg .sp2    { width: 4px; }
+
+    .bc-code-lg   { font-size: 0.8rem; font-family: monospace; letter-spacing: 3px; color: #333; }
+    .bc-name-lg   { font-size: 0.72rem; font-weight: 700; color: #111; max-width: 180px; text-align: center; }
+    .bc-price-lg  { font-size: 0.68rem; color: #666; }
+
+    .print-btn { margin-top: 16px; }
+
+    /* Estado con código asignado */
+    .has-code-badge { display:inline-flex;align-items:center;gap:4px;padding:4px 10px;
+      background:#e8f5e9;color:var(--success);border-radius:50px;font-size:0.72rem;font-weight:700; }
+  </style>
+</head>
+<body>
+<input type="checkbox" id="sidebar-toggle" hidden />
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon"><i class="fa-solid fa-shoe-prints" style="color:#fff;font-size:1rem;"></i></div>
+      <div class="sidebar-logo-text"><div class="brand">El Reino</div><div class="tagline">Panel de Administración</div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-gauge nav-icon"></i> Dashboard</a>
+      <div class="nav-section-label">Inventario</div>
+      <a href="productos.html" class="nav-item"><i class="fa-solid fa-shoe-prints nav-icon"></i> Productos</a>
+      <a href="stock.html" class="nav-item"><i class="fa-solid fa-boxes-stacked nav-icon"></i> Actualizar Stock</a>
+      <a href="entradas.html" class="nav-item"><i class="fa-solid fa-right-to-bracket nav-icon"></i> Entradas</a>
+      <a href="salidas.html" class="nav-item"><i class="fa-solid fa-right-from-bracket nav-icon"></i> Salidas</a>
+      <div class="nav-section-label">Reportes</div>
+      <a href="alertas.html" class="nav-item"><i class="fa-solid fa-bell nav-icon"></i> Alertas de Stock<span class="nav-badge">4</span></a>
+      <a href="historial.html" class="nav-item"><i class="fa-solid fa-clock-rotate-left nav-icon"></i> Historial</a>
+      <div class="nav-section-label">Herramientas</div>
+      <a href="escaneo.html" class="nav-item"><i class="fa-solid fa-camera nav-icon"></i> Escaneo</a>
+      <a href="codigos.html" class="nav-item active"><i class="fa-solid fa-barcode nav-icon"></i> Códigos de Barras</a>
+      <div class="nav-divider"></div>
+      <a href="../login.html" class="nav-item danger"><i class="fa-solid fa-power-off nav-icon"></i> Cerrar Sesión</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">AR</div>
+        <div class="sidebar-user-info"><div class="user-name">Admin Reino</div><div class="user-role">Administrador</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <label for="sidebar-toggle" class="hamburger-label"><i class="fa-solid fa-bars"></i></label>
+        <div>
+          <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><span class="sep">/</span><span>Códigos de Barras</span></div>
+          <div class="top-bar-title"><h2>Generar Códigos de Barras</h2></div>
+        </div>
+      </div>
+      <div class="top-bar-actions"><button class="notification-btn"><i class="fa-solid fa-bell"></i><span class="notification-dot"></span></button></div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h2>HU_In8 — Generar e Imprimir Códigos</h2>
+          <p>Genere e imprima etiquetas con código de barras para los productos del inventario.</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-outline btn-sm"><i class="fa-solid fa-print"></i> Imprimir Seleccionados</button>
+          <button class="btn btn-accent btn-sm"><i class="fa-solid fa-bolt"></i> Generar todos pendientes</button>
+        </div>
+      </div>
+
+      <!-- Mensaje ya tiene código -->
+      <div class="alert alert-warning">
+        <span class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+        <div class="alert-text">
+          <strong>Este producto ya tiene código asignado</strong>
+          <p>"Nike Air Max 270 React" ya posee el código 7891234567890. Si genera uno nuevo, el código anterior quedará desactivado.</p>
+        </div>
+      </div>
+      <div class="alert alert-success">
+        <span class="alert-icon"><i class="fa-solid fa-circle-check"></i></span>
+        <div class="alert-text">
+          <strong>Código generado correctamente</strong>
+          <p>Se generó el código 7891234560133 para "Clarks Desert Boot Classic — Talla 38". Puede imprimir la etiqueta ahora.</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:20px;" class="codes-grid">
+        <!-- Tabla de productos -->
+        <div>
+          <!-- Filtro -->
+          <div class="filter-bar" style="margin-bottom:16px;">
+            <div class="filter-group">
+              <label>Mostrar</label>
+              <select class="form-control" style="min-width:0;">
+                <option>Sin código asignado</option>
+                <option>Con código asignado</option>
+                <option>Todos los productos</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Marca</label>
+              <select class="form-control" style="min-width:0;">
+                <option value="">Todas</option>
+                <option>Nike</option><option>Adidas</option><option>Puma</option>
+                <option>Clarks</option><option>Skechers</option>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button class="btn btn-primary btn-sm"><i class="fa-solid fa-filter"></i> Filtrar</button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th><input type="checkbox" /></th>
+                  <th>Producto</th>
+                  <th>Marca</th>
+                  <th style="text-align:center;">Talla</th>
+                  <th>Código Actual</th>
+                  <th style="text-align:center;">Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Sin código -->
+                <tr>
+                  <td><input type="checkbox" checked /></td>
+                  <td>
+                    <div style="font-weight:700;">Clarks Desert Boot Classic</div>
+                    <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00033 · Formal</div>
+                  </td>
+                  <td><span class="badge badge-primary">Clarks</span></td>
+                  <td style="text-align:center;"><span class="badge badge-size">38</span></td>
+                  <td><span style="font-size:0.75rem;color:var(--text-secondary);font-style:italic;">— Sin código —</span></td>
+                  <td style="text-align:center;"><span class="badge badge-warning">Pendiente</span></td>
+                  <td><button class="btn btn-accent btn-sm"><i class="fa-solid fa-barcode"></i> Generar Código</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td>
+                    <div style="font-weight:700;">Skechers D'Lites Chunky</div>
+                    <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00144 · Casual</div>
+                  </td>
+                  <td><span class="badge badge-primary">Skechers</span></td>
+                  <td style="text-align:center;"><span class="badge badge-size">36</span></td>
+                  <td><span style="font-size:0.75rem;color:var(--text-secondary);font-style:italic;">— Sin código —</span></td>
+                  <td style="text-align:center;"><span class="badge badge-warning">Pendiente</span></td>
+                  <td><button class="btn btn-accent btn-sm"><i class="fa-solid fa-barcode"></i> Generar Código</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td>
+                    <div style="font-weight:700;">Timberland Premium 6" Boot</div>
+                    <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00155 · Bota</div>
+                  </td>
+                  <td><span class="badge badge-primary">Timberland</span></td>
+                  <td style="text-align:center;"><span class="badge badge-size">43</span></td>
+                  <td><span style="font-size:0.75rem;color:var(--text-secondary);font-style:italic;">— Sin código —</span></td>
+                  <td style="text-align:center;"><span class="badge badge-warning">Pendiente</span></td>
+                  <td><button class="btn btn-accent btn-sm"><i class="fa-solid fa-barcode"></i> Generar Código</button></td>
+                </tr>
+
+                <!-- Con código -->
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td>
+                    <div style="font-weight:700;">Nike Air Max 270 React</div>
+                    <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00045 · Deportivo</div>
+                  </td>
+                  <td><span class="badge badge-primary">Nike</span></td>
+                  <td style="text-align:center;"><span class="badge badge-size">39</span></td>
+                  <td><code style="font-size:0.72rem;background:var(--bg-light);padding:2px 6px;border-radius:4px;">7891234567890</code></td>
+                  <td style="text-align:center;"><span class="has-code-badge"><i class="fa-solid fa-circle-check"></i> Asignado</span></td>
+                  <td>
+                    <div style="display:flex;gap:6px;">
+                      <button class="btn btn-outline btn-sm"><i class="fa-solid fa-print"></i> Imprimir</button>
+                      <button class="btn btn-ghost btn-sm" style="color:var(--warning);">🔄 Regen.</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" /></td>
+                  <td>
+                    <div style="font-weight:700;">Adidas UltraBoost 22</div>
+                    <div style="font-size:0.72rem;color:var(--text-secondary);">#PRD-00067 · Deportivo</div>
+                  </td>
+                  <td><span class="badge badge-primary">Adidas</span></td>
+                  <td style="text-align:center;"><span class="badge badge-size">40</span></td>
+                  <td><code style="font-size:0.72rem;background:var(--bg-light);padding:2px 6px;border-radius:4px;">7890987654321</code></td>
+                  <td style="text-align:center;"><span class="has-code-badge"><i class="fa-solid fa-circle-check"></i> Asignado</span></td>
+                  <td>
+                    <div style="display:flex;gap:6px;">
+                      <button class="btn btn-outline btn-sm"><i class="fa-solid fa-print"></i> Imprimir</button>
+                      <button class="btn btn-ghost btn-sm" style="color:var(--warning);">🔄 Regen.</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:10px;">Mostrando 5 productos · 3 sin código asignado</p>
+        </div>
+
+        <!-- Vista previa de etiqueta -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <div class="card-header"><h3><i class="fa-solid fa-tag"></i> Vista Previa de Etiqueta</h3></div>
+            <div class="card-body" style="padding:20px;">
+              <div class="barcode-preview-section">
+                <p style="font-size:0.72rem;color:var(--text-secondary);margin-bottom:16px;text-transform:uppercase;letter-spacing:0.5px;">
+                  Seleccionado: Nike Air Max 270 React — Talla 39
+                </p>
+                <div class="barcode-label-lg">
+                  <div class="bc-brand-top">Zapatería El Reino</div>
+                  <div class="bc-bars-lg">
+                    <!-- Barras simuladas con CSS (patrón visual) -->
+                    <div class="b h100 w1"></div><div class="sp"></div>
+                    <div class="b h85 w2"></div><div class="sp2"></div>
+                    <div class="b h100 w1"></div><div class="sp"></div>
+                    <div class="b h65 w1"></div><div class="sp"></div>
+                    <div class="b h100 w2"></div><div class="sp2"></div>
+                    <div class="b h85 w1"></div><div class="sp"></div>
+                    <div class="b h100 w3"></div><div class="sp2"></div>
+                    <div class="b h65 w1"></div><div class="sp"></div>
+                    <div class="b h100 w1"></div><div class="sp2"></div>
+                    <div class="b h85 w2"></div><div class="sp"></div>
+                    <div class="b h100 w1"></div><div class="sp"></div>
+                    <div class="b h45 w1"></div><div class="sp2"></div>
+                    <div class="b h100 w3"></div><div class="sp"></div>
+                    <div class="b h85 w1"></div><div class="sp2"></div>
+                    <div class="b h100 w2"></div><div class="sp"></div>
+                    <div class="b h65 w1"></div><div class="sp"></div>
+                    <div class="b h100 w1"></div><div class="sp2"></div>
+                    <div class="b h85 w2"></div><div class="sp"></div>
+                    <div class="b h100 w1"></div><div class="sp"></div>
+                    <div class="b h45 w3"></div><div class="sp2"></div>
+                    <div class="b h100 w1"></div><div class="sp"></div>
+                    <div class="b h85 w2"></div><div class="sp2"></div>
+                    <div class="b h100 w1"></div><div class="sp"></div>
+                    <div class="b h65 w1"></div><div class="sp2"></div>
+                    <div class="b h100 w3"></div><div class="sp"></div>
+                    <div class="b h85 w1"></div><div class="sp"></div>
+                    <div class="b h100 w2"></div><div class="sp2"></div>
+                    <div class="b h45 w1"></div>
+                  </div>
+                  <div class="bc-code-lg">7891234567890</div>
+                  <div class="bc-name-lg">Nike Air Max 270 React</div>
+                  <div class="bc-price-lg">Negro · Talla 39 · ₡58,500</div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:20px;">
+                <button class="btn btn-accent w-100" style="justify-content:center;"><i class="fa-solid fa-print"></i> Imprimir Etiqueta</button>
+                <button class="btn btn-outline w-100" style="justify-content:center;"><i class="fa-solid fa-file-arrow-down"></i> Descargar PDF</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Opciones de impresión -->
+          <div class="card">
+            <div class="card-header"><h3><i class="fa-solid fa-gear"></i> Opciones de Impresión</h3></div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Tamaño de etiqueta</label>
+                <select class="form-control">
+                  <option>Pequeña (4 × 2 cm)</option>
+                  <option selected>Mediana (6 × 3 cm)</option>
+                  <option>Grande (8 × 4 cm)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Tipo de código</label>
+                <select class="form-control">
+                  <option selected>Código de Barras (EAN-13)</option>
+                  <option>QR Code</option>
+                  <option>Code128</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Cantidad de copias</label>
+                <input type="number" class="form-control" value="1" min="1" max="100" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<style>@media(max-width:900px){.codes-grid{grid-template-columns:1fr !important;}}</style>
+</body>
+</html>

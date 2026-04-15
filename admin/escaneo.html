@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escaneo | El Reino Admin</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    .scan-section {
+      display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start;
+    }
+    .scan-result-card {
+      background:var(--bg-white); border-radius:var(--radius-md);
+      box-shadow:var(--card-shadow); overflow:hidden;
+      border:3px solid var(--success);
+    }
+    .scan-result-header {
+      background:var(--success); color:#fff; padding:14px 20px;
+      display:flex; align-items:center; gap:10px; font-weight:700;
+    }
+    .scan-result-body { padding:20px; }
+    .scan-result-product {
+      display:flex; align-items:center; gap:16px; margin-bottom:16px;
+    }
+    .scan-result-img {
+      width:70px; height:70px; background:linear-gradient(135deg,#e8eaf6,#c5cae9);
+      border-radius:var(--radius-md); display:flex; align-items:center;
+      justify-content:center; font-size:2rem; flex-shrink:0;
+    }
+    .manual-input-section { margin-top:20px; }
+    .scan-mode-tabs {
+      display:flex; gap:0; margin-bottom:20px;
+      border:2px solid var(--border); border-radius:var(--radius-sm); overflow:hidden;
+    }
+    .scan-tab {
+      flex:1; padding:10px; text-align:center; cursor:pointer;
+      font-size:0.82rem; font-weight:600; transition:var(--transition);
+      background:var(--bg-white); color:var(--text-secondary);
+    }
+    .scan-tab.active { background:var(--primary); color:#fff; }
+    .scan-history-item {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 14px; border-bottom:1px solid var(--border); font-size:0.82rem;
+    }
+    .scan-history-item:last-child { border-bottom:none; }
+  </style>
+</head>
+<body>
+<input type="checkbox" id="sidebar-toggle" hidden />
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon"><i class="fa-solid fa-shoe-prints" style="color:#fff;font-size:1rem;"></i></div>
+      <div class="sidebar-logo-text"><div class="brand">El Reino</div><div class="tagline">Panel de Administración</div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-gauge nav-icon"></i> Dashboard</a>
+      <div class="nav-section-label">Inventario</div>
+      <a href="productos.html" class="nav-item"><i class="fa-solid fa-shoe-prints nav-icon"></i> Productos</a>
+      <a href="stock.html" class="nav-item"><i class="fa-solid fa-boxes-stacked nav-icon"></i> Actualizar Stock</a>
+      <a href="entradas.html" class="nav-item"><i class="fa-solid fa-right-to-bracket nav-icon"></i> Entradas</a>
+      <a href="salidas.html" class="nav-item"><i class="fa-solid fa-right-from-bracket nav-icon"></i> Salidas</a>
+      <div class="nav-section-label">Reportes</div>
+      <a href="alertas.html" class="nav-item"><i class="fa-solid fa-bell nav-icon"></i> Alertas de Stock<span class="nav-badge">4</span></a>
+      <a href="historial.html" class="nav-item"><i class="fa-solid fa-clock-rotate-left nav-icon"></i> Historial</a>
+      <div class="nav-section-label">Herramientas</div>
+      <a href="escaneo.html" class="nav-item active"><i class="fa-solid fa-camera nav-icon"></i> Escaneo</a>
+      <a href="codigos.html" class="nav-item"><i class="fa-solid fa-barcode nav-icon"></i> Códigos de Barras</a>
+      <div class="nav-divider"></div>
+      <a href="../login.html" class="nav-item danger"><i class="fa-solid fa-power-off nav-icon"></i> Cerrar Sesión</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">AR</div>
+        <div class="sidebar-user-info"><div class="user-name">Admin Reino</div><div class="user-role">Administrador</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <label for="sidebar-toggle" class="hamburger-label"><i class="fa-solid fa-bars"></i></label>
+        <div>
+          <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><span class="sep">/</span><span>Escaneo</span></div>
+          <div class="top-bar-title"><h2>Escaneo por Cámara</h2></div>
+        </div>
+      </div>
+      <div class="top-bar-actions"><button class="notification-btn"><i class="fa-solid fa-bell"></i><span class="notification-dot"></span></button></div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h2>HU_In7 — Escaneo Inteligente</h2>
+          <p>Use la cámara del dispositivo para escanear códigos de barras o QR de productos.</p>
+        </div>
+      </div>
+
+      <!-- Mensajes de estado para el profesor -->
+      <div class="alert alert-success">
+        <span class="alert-icon"><i class="fa-solid fa-circle-check"></i></span>
+        <div class="alert-text">
+          <strong>Código leído correctamente</strong>
+          <p>Código 7891234567890 identificado — Nike Air Max 270 React, talla 39. Stock actual: 10 unidades.</p>
+        </div>
+      </div>
+      <div class="alert alert-error">
+        <span class="alert-icon"><i class="fa-solid fa-circle-xmark"></i></span>
+        <div class="alert-text">
+          <strong>Código no encontrado — Registrar producto</strong>
+          <p>El código "8569001234567" no está registrado en el sistema. Puede registrarlo como nuevo producto.</p>
+        </div>
+      </div>
+      <div class="alert alert-warning">
+        <span class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+        <div class="alert-text">
+          <strong>Error de lectura — Intentar nuevamente</strong>
+          <p>No se pudo leer el código de barras. Asegúrese de que el código esté bien iluminado y sin daños visibles.</p>
+        </div>
+      </div>
+
+      <div class="scan-section">
+        <!-- Panel de cámara -->
+        <div>
+          <!-- Tabs modo escaneo -->
+          <div class="scan-mode-tabs">
+            <div class="scan-tab active"><i class="fa-solid fa-camera"></i> Cámara</div>
+            <div class="scan-tab">⌨️ Manual</div>
+          </div>
+
+          <!-- Visor de cámara -->
+          <div class="card mb-24">
+            <div class="card-body" style="padding:20px;">
+              <div class="scanner-viewport">
+                <div class="scanner-corners"><span></span></div>
+                <div class="scan-line"></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:8px;z-index:1;">
+                  <span class="scan-icon"><i class="fa-solid fa-camera" style="font-size:4rem;color:rgba(255,255,255,0.2);"></i></span>
+                  <span class="scan-text">Cámara desactivada · Presione "Activar Cámara"</span>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;margin-top:16px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn btn-accent"><i class="fa-solid fa-camera"></i> Activar Cámara</button>
+                <button class="btn btn-outline">🔄 Cambiar cámara</button>
+                <button class="btn btn-ghost">⏸️ Pausar</button>
+              </div>
+
+              <div style="margin-top:16px;display:flex;align-items:center;gap:12px;">
+                <hr style="flex:1;border:none;border-top:1px solid var(--border);" />
+                <span style="font-size:0.75rem;color:var(--text-secondary);white-space:nowrap;">o ingresa manualmente</span>
+                <hr style="flex:1;border:none;border-top:1px solid var(--border);" />
+              </div>
+
+              <!-- Ingreso manual -->
+              <div class="manual-input-section">
+                <div style="display:flex;gap:8px;align-items:flex-end;">
+                  <div class="form-group" style="margin-bottom:0;flex:1;">
+                    <label>Código de barras / QR</label>
+                    <input type="text" class="form-control" placeholder="Ej: 7891234567890" value="7891234567890" />
+                  </div>
+                  <button class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de resultado y acciones -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- Resultado del escaneo -->
+          <div class="scan-result-card">
+            <div class="scan-result-header">
+              <i class="fa-solid fa-circle-check" style="color:#fff;"></i> Producto Encontrado
+            </div>
+            <div class="scan-result-body">
+              <div class="scan-result-product">
+                <div class="scan-result-img"><i class="fa-solid fa-shoe-prints" style="font-size:1.8rem;color:#7986cb;"></i></div>
+                <div>
+                  <div style="font-weight:800;font-size:1rem;color:var(--text-primary);">Nike Air Max 270 React</div>
+                  <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">Código: 7891234567890</div>
+                  <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+                    <span class="badge badge-primary">Nike</span>
+                    <span class="badge badge-accent">₡58,500</span>
+                    <span class="badge badge-success">En stock</span>
+                  </div>
+                </div>
+              </div>
+              <div style="background:var(--bg-light);border-radius:var(--radius-sm);padding:14px;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div style="font-size:0.78rem;">
+                    <span style="color:var(--text-secondary);">Código</span><br>
+                    <strong style="font-family:monospace;font-size:0.82rem;">7891234567890</strong>
+                  </div>
+                  <div style="font-size:0.78rem;">
+                    <span style="color:var(--text-secondary);">Categoría</span><br>
+                    <strong>Deportivo</strong>
+                  </div>
+                  <div style="font-size:0.78rem;">
+                    <span style="color:var(--text-secondary);">Color</span><br>
+                    <strong>Negro con blanco</strong>
+                  </div>
+                  <div style="font-size:0.78rem;">
+                    <span style="color:var(--text-secondary);">Stock talla 39</span><br>
+                    <strong style="color:var(--success);">10 unidades</strong>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+                <a href="salidas.html"  class="btn btn-error"   style="justify-content:center;"><i class="fa-solid fa-arrow-up-from-bracket"></i> Registrar Salida</a>
+                <a href="entradas.html" class="btn btn-success" style="justify-content:center;"><i class="fa-solid fa-file-import"></i> Registrar Entrada</a>
+                <a href="stock.html"    class="btn btn-outline" style="justify-content:center;"><i class="fa-solid fa-boxes-stacked"></i> Ver/Editar Stock</a>
+                <a href="productos.html" class="btn btn-ghost"  style="justify-content:center;"><i class="fa-solid fa-pen"></i> Editar Producto</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Producto NO encontrado (alternativo) -->
+          <div class="card" style="border:3px solid var(--error);">
+            <div style="background:var(--error);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:8px;font-weight:700;">
+              <i class="fa-solid fa-circle-xmark" style="color:#fff;"></i> Código no registrado
+            </div>
+            <div class="card-body" style="padding:16px;">
+              <p style="font-size:0.82rem;margin-bottom:12px;">El código <strong style="font-family:monospace;">8569001234567</strong> no existe en el inventario.</p>
+              <a href="productos.html" class="btn btn-accent w-100" style="justify-content:center;"><i class="fa-solid fa-plus"></i> Registrar Nuevo Producto</a>
+            </div>
+          </div>
+
+          <!-- Historial de escaneos recientes -->
+          <div class="card">
+            <div class="card-header"><h3>🕐 Escaneos Recientes</h3></div>
+            <div style="padding:0 0 4px;">
+              <div class="scan-history-item">
+                <div>
+                  <div style="font-weight:600;font-size:0.82rem;">Nike Air Max 270 React</div>
+                  <div style="font-size:0.7rem;color:var(--text-secondary);">09:15 a.m. · Talla 39</div>
+                </div>
+                <span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Encontrado</span>
+              </div>
+              <div class="scan-history-item">
+                <div>
+                  <div style="font-weight:600;font-size:0.82rem;">8569001234567</div>
+                  <div style="font-size:0.7rem;color:var(--text-secondary);">08:52 a.m.</div>
+                </div>
+                <span class="badge badge-error"><i class="fa-solid fa-circle-xmark"></i> No encontrado</span>
+              </div>
+              <div class="scan-history-item">
+                <div>
+                  <div style="font-weight:600;font-size:0.82rem;">Puma Suede Classic XXI</div>
+                  <div style="font-size:0.7rem;color:var(--text-secondary);">08:30 a.m. · Talla 42</div>
+                </div>
+                <span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Encontrado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<style>@media(max-width:900px){.scan-section{grid-template-columns:1fr !important;}}</style>
+</body>
+</html>

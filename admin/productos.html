@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrar Producto | El Reino Admin</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    .sizes-table input[type="number"] {
+      width: 80px; text-align:center;
+      padding: 6px 8px; border:2px solid var(--border);
+      border-radius: var(--radius-sm); font-family:'Poppins',sans-serif;
+      font-size:0.875rem; outline:none; transition:var(--transition);
+    }
+    .sizes-table input[type="number"]:focus {
+      border-color:var(--primary);
+      box-shadow:0 0 0 3px rgba(26,35,126,0.08);
+    }
+    .sizes-table thead th { background:var(--primary); }
+    .size-total { font-size:0.82rem; color:var(--text-secondary); margin-top:8px; }
+    .form-section-title {
+      font-size:0.9rem; font-weight:700; color:var(--primary);
+      display:flex; align-items:center; gap:8px;
+      padding:10px 0 10px; border-bottom:2px solid var(--border);
+      margin-bottom:18px; margin-top:8px;
+    }
+    .img-upload-zone {
+      border:2px dashed var(--border); border-radius:var(--radius-md);
+      padding:32px; text-align:center; cursor:pointer;
+      transition:var(--transition); background:#fafbff;
+    }
+    .img-upload-zone:hover { border-color:var(--primary); background:#f0f2fb; }
+    .img-upload-zone .uz-icon { font-size:2.5rem; margin-bottom:8px; }
+    .img-upload-zone p { font-size:0.8rem; color:var(--text-secondary); }
+  </style>
+</head>
+<body>
+<input type="checkbox" id="sidebar-toggle" hidden />
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon"><i class="fa-solid fa-shoe-prints" style="color:#fff;font-size:1rem;"></i></div>
+      <div class="sidebar-logo-text">
+        <div class="brand">El Reino</div>
+        <div class="tagline">Panel de Administración</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-gauge nav-icon"></i> Dashboard</a>
+      <div class="nav-section-label">Inventario</div>
+      <a href="productos.html" class="nav-item active"><i class="fa-solid fa-shoe-prints nav-icon"></i> Productos</a>
+      <a href="stock.html" class="nav-item"><i class="fa-solid fa-boxes-stacked nav-icon"></i> Actualizar Stock</a>
+      <a href="entradas.html" class="nav-item"><i class="fa-solid fa-right-to-bracket nav-icon"></i> Entradas</a>
+      <a href="salidas.html" class="nav-item"><i class="fa-solid fa-right-from-bracket nav-icon"></i> Salidas</a>
+      <div class="nav-section-label">Reportes</div>
+      <a href="alertas.html" class="nav-item"><i class="fa-solid fa-bell nav-icon"></i> Alertas de Stock<span class="nav-badge">4</span></a>
+      <a href="historial.html" class="nav-item"><i class="fa-solid fa-clock-rotate-left nav-icon"></i> Historial</a>
+      <div class="nav-section-label">Herramientas</div>
+      <a href="escaneo.html" class="nav-item"><i class="fa-solid fa-camera nav-icon"></i> Escaneo</a>
+      <a href="codigos.html" class="nav-item"><i class="fa-solid fa-barcode nav-icon"></i> Códigos de Barras</a>
+      <div class="nav-divider"></div>
+      <a href="../login.html" class="nav-item danger"><i class="fa-solid fa-power-off nav-icon"></i> Cerrar Sesión</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">AR</div>
+        <div class="sidebar-user-info">
+          <div class="user-name">Admin Reino</div>
+          <div class="user-role">Administrador</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <label for="sidebar-toggle" class="hamburger-label"><i class="fa-solid fa-bars"></i></label>
+        <div>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="sep">/</span>
+            <span>Registrar Producto</span>
+          </div>
+          <div class="top-bar-title"><h2>Registrar Nuevo Producto</h2></div>
+        </div>
+      </div>
+      <div class="top-bar-actions">
+        <button class="notification-btn"><i class="fa-solid fa-bell"></i><span class="notification-dot"></span></button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h2>HU_In1 — Registrar Producto</h2>
+          <p>Complete todos los campos obligatorios para registrar un nuevo producto en el inventario.</p>
+        </div>
+        <div class="page-header-actions">
+          <a href="dashboard.html" class="btn btn-ghost btn-sm"><i class="fa-solid fa-arrow-left"></i> Cancelar</a>
+        </div>
+      </div>
+
+      <!-- ── MENSAJES DE ESTADO (todos visibles para el profesor) ── -->
+      <div class="alert alert-error">
+        <span class="alert-icon"><i class="fa-solid fa-circle-xmark"></i></span>
+        <div class="alert-text">
+          <strong>Campos obligatorios vacíos</strong>
+          <p>Los campos Marca, Modelo y Precio son requeridos. Por favor complétalos antes de continuar.</p>
+        </div>
+      </div>
+
+      <div class="alert alert-warning">
+        <span class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+        <div class="alert-text">
+          <strong>Este producto ya existe</strong>
+          <p>Ya existe un producto con la marca "Nike" y modelo "Air Max 270" en el inventario. Puedes editar el existente o cambiar el nombre.</p>
+        </div>
+      </div>
+
+      <div class="alert alert-success">
+        <span class="alert-icon"><i class="fa-solid fa-circle-check"></i></span>
+        <div class="alert-text">
+          <strong>Producto registrado correctamente</strong>
+          <p>El producto "Nike Air Max 270 React" fue agregado al inventario con código #PRD-00248.</p>
+        </div>
+      </div>
+      <!-- ── FIN MENSAJES ── -->
+
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:20px;" class="prod-reg-grid">
+        <!-- Formulario Principal -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-clipboard-list"></i> Información del Producto</h3>
+            <span class="badge badge-accent">Nuevo</span>
+          </div>
+          <div class="card-body">
+            <div class="form-section-title"><i class="fa-solid fa-tag"></i> Datos Generales</div>
+
+            <div class="form-row cols-2">
+              <div class="form-group">
+                <label for="marca">Marca <span class="required">*</span></label>
+                <select id="marca" class="form-control error">
+                  <option value="">— Seleccionar marca —</option>
+                  <option selected>Nike</option>
+                  <option>Adidas</option>
+                  <option>Puma</option>
+                  <option>New Balance</option>
+                  <option>Skechers</option>
+                  <option>Clarks</option>
+                  <option>Timberland</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="modelo">Modelo <span class="required">*</span></label>
+                <input type="text" id="modelo" class="form-control" placeholder="Ej: Air Max 270 React" value="Air Max 270 React" />
+              </div>
+            </div>
+
+            <div class="form-row cols-3">
+              <div class="form-group">
+                <label for="color">Color</label>
+                <input type="text" id="color" class="form-control" placeholder="Ej: Negro / Blanco" value="Negro con blanco" />
+              </div>
+              <div class="form-group">
+                <label for="categoria">Categoría</label>
+                <select id="categoria" class="form-control">
+                  <option>Deportivo</option>
+                  <option>Formal</option>
+                  <option>Casual</option>
+                  <option>Sandalia</option>
+                  <option>Bota</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="genero">Género</label>
+                <select id="genero" class="form-control">
+                  <option>Unisex</option>
+                  <option>Masculino</option>
+                  <option>Femenino</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row cols-2">
+              <div class="form-group">
+                <label for="precio">Precio de Venta (₡) <span class="required">*</span></label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">₡</span>
+                  <input type="number" id="precio" class="form-control" placeholder="0" value="58500" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="costo">Costo (₡)</label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">₡</span>
+                  <input type="number" id="costo" class="form-control" placeholder="0" value="32000" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="descripcion">Descripción</label>
+              <textarea id="descripcion" class="form-control" placeholder="Descripción del producto, características especiales...">Zapatilla deportiva Nike Air Max 270 React con tecnología de amortiguación. Ideal para uso diario y running urbano. Material: malla transpirable, suela de goma.</textarea>
+            </div>
+
+            <div class="form-section-title">📏 Tallas y Stock Inicial</div>
+            <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:12px;">Ingrese la cantidad inicial de inventario para cada talla disponible. Deje en <strong>0</strong> las tallas no disponibles.</p>
+
+            <div class="table-wrapper" style="margin-bottom:8px;">
+              <table class="sizes-table">
+                <thead>
+                  <tr>
+                    <th>Talla</th>
+                    <th style="text-align:center;">Cantidad Inicial</th>
+                    <th>Disponible</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="badge badge-size">35</span></td><td style="text-align:center;"><input type="number" value="0" min="0" /></td><td><span class="badge badge-error">No</span></td></tr>
+                  <tr><td><span class="badge badge-size">36</span></td><td style="text-align:center;"><input type="number" value="4" min="0" /></td><td><span class="badge badge-success">Sí</span></td></tr>
+                  <tr><td><span class="badge badge-size">37</span></td><td style="text-align:center;"><input type="number" value="6" min="0" /></td><td><span class="badge badge-success">Sí</span></td></tr>
+                  <tr><td><span class="badge badge-size">38</span></td><td style="text-align:center;"><input type="number" value="8" min="0" /></td><td><span class="badge badge-success">Sí</span></td></tr>
+                  <tr><td><span class="badge badge-size">39</span></td><td style="text-align:center;"><input type="number" value="10" min="0" /></td><td><span class="badge badge-success">Sí</span></td></tr>
+                  <tr><td><span class="badge badge-size">40</span></td><td style="text-align:center;"><input type="number" value="7" min="0" /></td><td><span class="badge badge-success">Sí</span></td></tr>
+                  <tr><td><span class="badge badge-size">41</span></td><td style="text-align:center;"><input type="number" value="5" min="0" /></td><td><span class="badge badge-success">Sí</span></td></tr>
+                  <tr><td><span class="badge badge-size">42</span></td><td style="text-align:center;"><input type="number" value="3" min="0" /></td><td><span class="badge badge-success">Sí</span></td></tr>
+                  <tr><td><span class="badge badge-size">43</span></td><td style="text-align:center;"><input type="number" value="0" min="0" /></td><td><span class="badge badge-error">No</span></td></tr>
+                  <tr><td><span class="badge badge-size">44</span></td><td style="text-align:center;"><input type="number" value="0" min="0" /></td><td><span class="badge badge-error">No</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="size-total"><i class="fa-solid fa-boxes-stacked"></i> Total de unidades a ingresar: <strong>43</strong></p>
+          </div>
+          <div class="card-footer" style="display:flex;justify-content:flex-end;gap:12px;">
+            <button class="btn btn-ghost"><i class="fa-solid fa-trash-can"></i> Limpiar formulario</button>
+            <button class="btn btn-accent btn-lg"><i class="fa-solid fa-floppy-disk"></i> Guardar Producto</button>
+          </div>
+        </div>
+
+        <!-- Panel lateral derecho -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- Imagen -->
+          <div class="card">
+            <div class="card-header"><h3>🖼️ Imagen</h3></div>
+            <div class="card-body">
+              <div class="img-upload-zone">
+                <div class="uz-icon"><i class="fa-solid fa-cloud-arrow-up" style="font-size:2.5rem;color:var(--primary);opacity:0.5;"></i></div>
+                <p><strong>Subir imagen</strong></p>
+                <p>PNG, JPG hasta 5MB</p>
+                <button class="btn btn-outline btn-sm" style="margin-top:10px;">Seleccionar archivo</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Código de barras -->
+          <div class="card">
+            <div class="card-header"><h3><i class="fa-solid fa-barcode"></i> Código de Barras</h3></div>
+            <div class="card-body" style="text-align:center;">
+              <div class="alert alert-info" style="margin-bottom:12px;">
+                <span class="alert-icon"><i class="fa-solid fa-circle-info"></i></span>
+                <div class="alert-text"><p>Se generará automáticamente al guardar el producto.</p></div>
+              </div>
+              <p style="font-size:0.8rem;color:var(--text-secondary);">O escanea un código existente:</p>
+              <a href="escaneo.html" class="btn btn-outline btn-sm" style="margin-top:8px;"><i class="fa-solid fa-camera"></i> Escanear código</a>
+            </div>
+          </div>
+
+          <!-- Resumen -->
+          <div class="card">
+            <div class="card-header"><h3><i class="fa-solid fa-chart-bar"></i> Resumen</h3></div>
+            <div class="card-body">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+                  <span style="color:var(--text-secondary);">Marca</span>
+                  <strong>Nike</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+                  <span style="color:var(--text-secondary);">Modelo</span>
+                  <strong>Air Max 270 React</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+                  <span style="color:var(--text-secondary);">Precio</span>
+                  <strong>₡58,500</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+                  <span style="color:var(--text-secondary);">Tallas con stock</span>
+                  <strong>7 tallas</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+                  <span style="color:var(--text-secondary);">Total unidades</span>
+                  <strong style="color:var(--success);">43 unidades</strong>
+                </div>
+                <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+                  <span style="color:var(--text-secondary);">Valor inventario</span>
+                  <strong style="color:var(--primary);">₡2,515,500</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<style>
+  @media(max-width:900px){ .prod-reg-grid{ grid-template-columns:1fr !important;} }
+</style>
+</body>
+</html>

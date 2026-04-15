@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Reino | Acceso Administrador</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .login-bg-decor { position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0; }
+    .login-bg-decor .circle { position:absolute;border-radius:50%;background:rgba(255,255,255,0.04); }
+    .login-bg-decor .c1 { width:500px;height:500px;top:-150px;left:-120px; }
+    .login-bg-decor .c2 { width:350px;height:350px;bottom:-80px;right:-80px;background:rgba(255,111,0,0.07); }
+    .login-bg-decor .c3 { width:200px;height:200px;top:40%;right:10%; }
+    .login-page { position:relative;z-index:1; }
+
+    /* Credentials demo box */
+    .creds-box {
+      background: #e8eaf6;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .creds-box .creds-icon {
+      width: 36px; height: 36px; background: var(--primary);
+      border-radius: var(--radius-sm); display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+      color: #fff; font-size: 0.9rem;
+    }
+    .creds-box .creds-label { font-size: 0.7rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .creds-items { display: flex; gap: 16px; flex-wrap: wrap; }
+    .creds-item { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; }
+    .creds-item .ci-label { color: var(--text-secondary); }
+    .creds-item code { background: var(--primary); color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-family: monospace; letter-spacing: 1px; }
+
+    /* Password strength meter */
+    .pw-strength { margin-top: 6px; }
+    .pw-strength-bar { display: flex; gap: 3px; height: 4px; margin-bottom: 4px; }
+    .pw-strength-bar .seg { flex: 1; border-radius: 2px; background: var(--border); }
+    .pw-strength-bar .seg.active { background: var(--warning); }
+    .pw-strength-label { font-size: 0.7rem; color: var(--warning); font-weight: 600; }
+
+    /* Security badges */
+    .security-badges {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin-top: 20px; padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .sec-badge {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 0.68rem; color: var(--text-secondary); font-weight: 500;
+    }
+    .sec-badge i { color: var(--success); font-size: 0.7rem; }
+
+    .input-with-icon { position:relative; }
+    .input-with-icon .i-icon { position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:0.85rem;color:var(--text-secondary);pointer-events:none; }
+    .input-with-icon .form-control { padding-left:36px; }
+    .pw-toggle { position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:0.85rem;color:var(--text-secondary); }
+
+    .login-features { display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px; }
+    .login-feature-item { display:flex;align-items:center;gap:8px;font-size:0.75rem;color:var(--text-secondary); }
+    .login-feature-item .feat-icon { width:26px;height:26px;background:#e8eaf6;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;color:var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="login-bg-decor">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+  </div>
+
+  <div class="login-page">
+    <div class="login-card">
+
+      <!-- Logo -->
+      <div class="login-logo">
+        <div class="l-icon"><i class="fa-solid fa-shoe-prints"></i></div>
+        <div class="l-brand">El Reino</div>
+        <div class="l-sub">Sistema de Gestión de Inventario</div>
+      </div>
+
+      <div class="login-divider"></div>
+
+      <div class="login-title">Acceso de Administrador</div>
+      <div class="login-subtitle">Área restringida — solo personal autorizado</div>
+
+      <!-- Credenciales de demo (visible para revisión) -->
+      <div class="creds-box">
+        <div class="creds-icon"><i class="fa-solid fa-key"></i></div>
+        <div style="flex:1;">
+          <div class="creds-label"><i class="fa-solid fa-circle-info" style="margin-right:4px;"></i> Credenciales de acceso</div>
+          <div class="creds-items">
+            <div class="creds-item">
+              <span class="ci-label">Usuario:</span>
+              <code>admin</code>
+            </div>
+            <div class="creds-item">
+              <span class="ci-label">Contraseña:</span>
+              <code>1234</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <form>
+        <div class="form-group">
+          <label for="user">Usuario <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-user i-icon"></i>
+            <input type="text" id="user" class="form-control" placeholder="Nombre de usuario" value="admin" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pass">Contraseña <span class="required">*</span></label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-lock i-icon"></i>
+            <input type="password" id="pass" class="form-control" placeholder="Contraseña" value="1234" />
+            <span class="pw-toggle"><i class="fa-solid fa-eye"></i></span>
+          </div>
+          <!-- Indicador de seguridad de contraseña -->
+          <div class="pw-strength">
+            <div class="pw-strength-bar">
+              <div class="seg active"></div>
+              <div class="seg"></div>
+              <div class="seg"></div>
+              <div class="seg"></div>
+            </div>
+            <span class="pw-strength-label"><i class="fa-solid fa-shield-halved"></i> Contraseña débil — solo demo</span>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:0.8rem;">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500;">
+            <input type="checkbox" checked />
+            Recordar sesión
+          </label>
+          <span style="color:var(--accent);font-weight:600;cursor:pointer;">
+            <i class="fa-solid fa-circle-question" style="margin-right:4px;"></i>¿Olvidaste tu contraseña?
+          </span>
+        </div>
+
+        <a href="admin/dashboard.html">
+          <button type="button" class="btn btn-accent btn-lg w-100" style="justify-content:center;">
+            <i class="fa-solid fa-right-to-bracket"></i> Ingresar al sistema
+          </button>
+        </a>
+      </form>
+
+      <!-- Badges de seguridad -->
+      <div class="security-badges">
+        <div class="sec-badge"><i class="fa-solid fa-circle-check"></i> Conexión segura HTTPS</div>
+        <div class="sec-badge"><i class="fa-solid fa-circle-check"></i> Sesión cifrada</div>
+        <div class="sec-badge"><i class="fa-solid fa-circle-check"></i> Acceso auditado</div>
+        <div class="sec-badge"><i class="fa-solid fa-circle-check"></i> Bloqueo por intentos</div>
+      </div>
+
+      <!-- Características del sistema -->
+      <div class="login-features">
+        <div class="login-feature-item">
+          <div class="feat-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+          <span>Control de inventario</span>
+        </div>
+        <div class="login-feature-item">
+          <div class="feat-icon"><i class="fa-solid fa-camera"></i></div>
+          <span>Escaneo inteligente</span>
+        </div>
+        <div class="login-feature-item">
+          <div class="feat-icon"><i class="fa-solid fa-bell"></i></div>
+          <span>Alertas de stock</span>
+        </div>
+        <div class="login-feature-item">
+          <div class="feat-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <span>Reportes y historial</span>
+        </div>
+      </div>
+
+      <p style="text-align:center;font-size:0.72rem;color:var(--text-secondary);margin-top:20px;">
+        <i class="fa-solid fa-shield" style="color:var(--success);margin-right:4px;"></i>
+        © 2024 Zapatería El Reino &nbsp;·&nbsp; v1.0.0
+      </p>
+    </div>
+  </div>
+</body>
+</html>

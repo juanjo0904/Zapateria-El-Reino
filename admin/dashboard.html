@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | El Reino Admin</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    .activity-badge-tipo { min-width: 70px; text-align:center; display:inline-block; }
+    .quick-action-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:24px; }
+    .quick-action {
+      background:var(--bg-white); border-radius:var(--radius-md); padding:20px 16px;
+      text-align:center; cursor:pointer; transition:var(--transition);
+      box-shadow:var(--card-shadow); border:2px solid transparent;
+    }
+    .quick-action:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .quick-action .qa-icon { font-size:2rem; margin-bottom:8px; }
+    .quick-action .qa-label { font-size:0.8rem; font-weight:600; color:var(--text-primary); }
+    @media(max-width:768px){ .quick-action-grid{ grid-template-columns:repeat(2,1fr);} }
+  </style>
+</head>
+<body>
+<input type="checkbox" id="sidebar-toggle" hidden />
+
+<div class="app-layout">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon"><i class="fa-solid fa-shoe-prints" style="color:#fff;font-size:1rem;"></i></div>
+      <div class="sidebar-logo-text">
+        <div class="brand">El Reino</div>
+        <div class="tagline">Panel de Administración</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <a href="dashboard.html" class="nav-item active">
+        <i class="fa-solid fa-gauge nav-icon"></i> Dashboard
+      </a>
+
+      <div class="nav-section-label">Inventario</div>
+      <a href="productos.html" class="nav-item">
+        <i class="fa-solid fa-shoe-prints nav-icon"></i> Productos
+      </a>
+      <a href="stock.html" class="nav-item">
+        <i class="fa-solid fa-boxes-stacked nav-icon"></i> Actualizar Stock
+      </a>
+      <a href="entradas.html" class="nav-item">
+        <i class="fa-solid fa-right-to-bracket nav-icon"></i> Entradas
+      </a>
+      <a href="salidas.html" class="nav-item">
+        <i class="fa-solid fa-right-from-bracket nav-icon"></i> Salidas
+      </a>
+
+      <div class="nav-section-label">Reportes</div>
+      <a href="alertas.html" class="nav-item">
+        <i class="fa-solid fa-bell nav-icon"></i> Alertas de Stock
+        <span class="nav-badge">4</span>
+      </a>
+      <a href="historial.html" class="nav-item">
+        <i class="fa-solid fa-clock-rotate-left nav-icon"></i> Historial
+      </a>
+
+      <div class="nav-section-label">Herramientas</div>
+      <a href="escaneo.html" class="nav-item">
+        <i class="fa-solid fa-camera nav-icon"></i> Escaneo
+      </a>
+      <a href="codigos.html" class="nav-item">
+        <i class="fa-solid fa-barcode nav-icon"></i> Códigos de Barras
+      </a>
+
+      <div class="nav-divider"></div>
+      <a href="../login.html" class="nav-item danger">
+        <i class="fa-solid fa-power-off nav-icon"></i> Cerrar Sesión
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">AR</div>
+        <div class="sidebar-user-info">
+          <div class="user-name">Admin Reino</div>
+          <div class="user-role">Administrador</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <label for="sidebar-toggle" class="hamburger-label"><i class="fa-solid fa-bars"></i></label>
+        <div class="top-bar-title">
+          <h2>Dashboard</h2>
+          <p>Lunes, 14 de abril de 2024</p>
+        </div>
+      </div>
+      <div class="top-bar-actions">
+        <button class="notification-btn">
+          <i class="fa-solid fa-bell"></i>
+          <span class="notification-dot"></span>
+        </button>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--bg-light);border-radius:50px;font-size:0.8rem;font-weight:600;">
+          <i class="fa-solid fa-user"></i> Admin Reino
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Bienvenida -->
+      <div style="background:linear-gradient(135deg,var(--primary),#283593);border-radius:var(--radius-md);padding:24px 28px;margin-bottom:24px;color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h2 style="color:#fff;font-size:1.3rem;">¡Buen día, Administrador! 👋</h2>
+          <p style="color:rgba(255,255,255,0.75);margin-top:4px;font-size:0.875rem;">Tienes <strong style="color:#ffcc80;">4 alertas de stock</strong> pendientes de atención.</p>
+        </div>
+        <a href="alertas.html" class="btn btn-accent"><i class="fa-solid fa-bell"></i> Ver Alertas</a>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-icon blue"><i class="fa-solid fa-box-open"></i></div>
+          <div class="stat-info">
+            <div class="stat-value color-primary">248</div>
+            <div class="stat-label">Total Productos</div>
+          </div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="stat-info">
+            <div class="stat-value color-error">4</div>
+            <div class="stat-label">Alertas Activas</div>
+          </div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon green"><i class="fa-solid fa-arrow-trend-up"></i></div>
+          <div class="stat-info">
+            <div class="stat-value color-success">32</div>
+            <div class="stat-label">Entradas del Mes</div>
+          </div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon orange"><i class="fa-solid fa-arrow-trend-down"></i></div>
+          <div class="stat-info">
+            <div class="stat-value" style="color:var(--accent-dark);">87</div>
+            <div class="stat-label">Salidas del Mes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Acciones Rápidas -->
+      <div class="card mb-24">
+        <div class="card-header">
+          <h3>⚡ Acciones Rápidas</h3>
+        </div>
+        <div class="card-body" style="padding-top:8px;">
+          <div class="quick-action-grid">
+            <a href="productos.html" class="quick-action">
+              <div class="qa-icon"><i class="fa-solid fa-plus" style="font-size:1.8rem;color:var(--primary);"></i></div>
+              <div class="qa-label">Nuevo Producto</div>
+            </a>
+            <a href="entradas.html" class="quick-action">
+              <div class="qa-icon"><i class="fa-solid fa-file-import" style="font-size:1.8rem;color:var(--success);"></i></div>
+              <div class="qa-label">Registrar Entrada</div>
+            </a>
+            <a href="escaneo.html" class="quick-action">
+              <div class="qa-icon"><i class="fa-solid fa-camera" style="font-size:1.8rem;color:var(--info);"></i></div>
+              <div class="qa-label">Escanear Código</div>
+            </a>
+            <a href="codigos.html" class="quick-action">
+              <div class="qa-icon"><i class="fa-solid fa-barcode" style="font-size:1.8rem;color:var(--accent-dark);"></i></div>
+              <div class="qa-label">Generar Código</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dos columnas: últimos movimientos + alertas -->
+      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:20px;" class="dashboard-cols">
+        <!-- Últimos Movimientos -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-list-check"></i> Últimos Movimientos</h3>
+            <a href="historial.html" class="btn btn-ghost btn-sm">Ver todo <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="table-wrapper" style="border-radius:0;box-shadow:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Producto</th>
+                  <th>Talla</th>
+                  <th>Cant.</th>
+                  <th>Tipo</th>
+                  <th>Usuario</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>14/04/2024<br><span style="font-size:0.7rem;color:var(--text-secondary);">09:15</span></td>
+                  <td><strong>Nike Air Max 270</strong></td>
+                  <td><span class="badge badge-size">40</span></td>
+                  <td>3</td>
+                  <td><span class="badge badge-success activity-badge-tipo">Entrada</span></td>
+                  <td>admin</td>
+                </tr>
+                <tr>
+                  <td>14/04/2024<br><span style="font-size:0.7rem;color:var(--text-secondary);">08:42</span></td>
+                  <td><strong>Adidas UltraBoost</strong></td>
+                  <td><span class="badge badge-size">39</span></td>
+                  <td>1</td>
+                  <td><span class="badge badge-error activity-badge-tipo">Salida</span></td>
+                  <td>cajero1</td>
+                </tr>
+                <tr>
+                  <td>13/04/2024<br><span style="font-size:0.7rem;color:var(--text-secondary);">17:30</span></td>
+                  <td><strong>Puma Suede Classic</strong></td>
+                  <td><span class="badge badge-size">42</span></td>
+                  <td>5</td>
+                  <td><span class="badge badge-success activity-badge-tipo">Entrada</span></td>
+                  <td>admin</td>
+                </tr>
+                <tr>
+                  <td>13/04/2024<br><span style="font-size:0.7rem;color:var(--text-secondary);">15:10</span></td>
+                  <td><strong>Skechers Go Walk</strong></td>
+                  <td><span class="badge badge-size">37</span></td>
+                  <td>2</td>
+                  <td><span class="badge badge-error activity-badge-tipo">Salida</span></td>
+                  <td>cajero1</td>
+                </tr>
+                <tr>
+                  <td>12/04/2024<br><span style="font-size:0.7rem;color:var(--text-secondary);">11:05</span></td>
+                  <td><strong>Clarks Desert Boot</strong></td>
+                  <td><span class="badge badge-size">38</span></td>
+                  <td>1</td>
+                  <td><span class="badge badge-warning activity-badge-tipo" style="color:#7a4f00;">Ajuste</span></td>
+                  <td>admin</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Alertas Resumen -->
+        <div class="card">
+          <div class="card-header">
+            <h3>🔴 Alertas de Stock</h3>
+            <a href="alertas.html" class="btn btn-ghost btn-sm">Ver todas <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;" class="table-row-danger">
+              <div>
+                <div style="font-weight:600;font-size:0.85rem;">Nike Air Max 270</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">Talla 38 · Stock: <strong style="color:var(--error);">1</strong></div>
+              </div>
+              <span class="badge badge-error">Crítico</span>
+            </div>
+            <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;" class="table-row-warning">
+              <div>
+                <div style="font-weight:600;font-size:0.85rem;">Adidas UltraBoost 22</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">Talla 40 · Stock: <strong style="color:var(--warning);">2</strong></div>
+              </div>
+              <span class="badge badge-warning">Bajo</span>
+            </div>
+            <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;" class="table-row-danger">
+              <div>
+                <div style="font-weight:600;font-size:0.85rem;">NB Fresh Foam 880</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">Talla 41 · Stock: <strong style="color:var(--error);">0</strong></div>
+              </div>
+              <span class="badge badge-error">Agotado</span>
+            </div>
+            <div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;" class="table-row-warning">
+              <div>
+                <div style="font-weight:600;font-size:0.85rem;">Puma RS-X³ Puzzle</div>
+                <div style="font-size:0.72rem;color:var(--text-secondary);">Talla 39 · Stock: <strong style="color:var(--warning);">2</strong></div>
+              </div>
+              <span class="badge badge-warning">Bajo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<style>
+  @media(max-width:900px){ .dashboard-cols{ grid-template-columns:1fr !important; } }
+</style>
+</body>
+</html>
